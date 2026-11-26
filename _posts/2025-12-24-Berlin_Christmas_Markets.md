@@ -1,11 +1,12 @@
 ---
 layout: post
-title: Berlin Christmas Markets
+title: 2025년의 베를린 크리스마스 마켓
+subtitle: Weihnachtsmarkt
 lang: ko
-permalink: /Homes/Berlin/Christmas_Markets/
+permalink: /Homes/Berlin/Christmas_markets_2025/
 categories: Home\s
 subcategories: Berlin
-tags: Berlin Christmas_Markets
+tags: 크리스마스마켓 크리스마스 베를린 독일
 banner:
     image: /assets/att/2025-12-24-Berlin_Christmas_Markets/banner.avif
 ---

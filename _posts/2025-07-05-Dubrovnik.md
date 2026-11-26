@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Dubrovnik, Croatia
+title: Dubrovnik, Croatia (Sailing Trip)
 subtitle: Dubrovnik, Hrvatska
 lang: ko
 permalink: /Travel/Europe/Dubrovnik/
