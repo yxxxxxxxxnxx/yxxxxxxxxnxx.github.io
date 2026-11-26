@@ -33,7 +33,7 @@
   <script src="https://kit.fontawesome.com/e6721a0674.js" crossorigin="anonymous"></script>
   <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"> -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/typeface-noto-sans@0.0.72/index.min.css">
-<link rel="stylesheet" href="/assets/css/main.css?v=1794760831">
+<link rel="stylesheet" href="/assets/css/main.css?v=1795733585">
   <script src="/assets/js/main.js"></script>
   <script src="/assets/js/avif.js"></script><link type="application/atom+xml" rel="alternate" href="https://yxxxxxxxxnxx.github.io/en/feed.xml" title="yxxxxxxxxnxx">
 <!-- Google tag (gtag.js)
@@ -916,7 +916,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
 --><div id="click-to-top" class="click-to-top">
   <i class="fa-solid fa-chevron-up"></i>
 </div>
-<script type="module" src="/assets/js/liquid-glass-buttons.js?v=1794760831"></script>
+<script type="module" src="/assets/js/liquid-glass-buttons.js?v=1795733585"></script>
 <script>
   (function () {
     const clickToTop = document.getElementById('click-to-top');
@@ -1012,25 +1012,53 @@ document.addEventListener('DOMContentLoaded', function(event) {
 
 
 <div class="message-box" id="ai-translation-msg">
-    This post has been translated by <img class="siri_logo" src="/assets/images/logos/Siri_AI.png" alt="Siri AI"> powered by <img class="app_int_logo" src="/assets/images/logos/Apple_Intelligence.png" alt="Apple Intelligence">.
+    This post has been translated by <span class="ai-grad siri-grad">Siri AI</span> powered by <span class="ai-grad apple-grad">Apple Intelligence</span>.
 </div>
 
 <style>
-    .siri_logo,
-    .app_int_logo {
-        --ai-h: calc(0.7em / 0.65);
-        --ai-h: calc(1cap / 0.65);
-        display: inline;
-        height: var(--ai-h);
-        width: auto;
-        margin: 0;
-        vertical-align: calc(var(--ai-h) * -0.175);
+    .ai-grad {
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
     }
 
-    /* 다크 테마 */
-    html[data-theme="dark"] .siri_logo,
-    html[data-theme="dark"] .app_int_logo {
-        filter: invert(1) hue-rotate(180deg);
+    /*
+     * Siri 파형: 겹치는 색 띠를 위에서 아래로 쌓는다.
+     * 위쪽 띠는 주황·빨강, 아래쪽 띠는 파랑·시안·초록, 오른쪽 끝은 보라.
+     * 띠가 만나는 경계에 흰빛 하이라이트를 얹어 가장자리를 밝게 한다.
+     */
+    .siri-grad {
+        background-color: #22C7E0;
+        background-image:
+            /* 경계 하이라이트 */
+            radial-gradient(38% 16% at 30% 47%, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 70%),
+            radial-gradient(26% 14% at 78% 58%, rgba(240, 225, 255, .8), rgba(240, 225, 255, 0) 70%),
+            /* 위쪽 띠 */
+            radial-gradient(42% 55% at 44% 18%, rgba(247, 146, 30, .95), rgba(247, 146, 30, 0) 75%),
+            radial-gradient(34% 50% at 70% 14%, rgba(232, 40, 43, .95), rgba(232, 40, 43, 0) 75%),
+            /* 아래쪽 띠 */
+            radial-gradient(34% 60% at 8% 72%, rgba(36, 89, 242, .95), rgba(36, 89, 242, 0) 75%),
+            radial-gradient(30% 50% at 64% 92%, rgba(46, 198, 75, .9), rgba(46, 198, 75, 0) 75%),
+            radial-gradient(30% 60% at 96% 62%, rgba(169, 116, 240, .95), rgba(169, 116, 240, 0) 75%),
+            /* 바탕 */
+            linear-gradient(90deg, #2459F2 0%, #22C7E0 40%, #F7921E 62%, #E8282B 80%, #A974F0 100%);
+    }
+
+    /* Apple Intelligence 로고: 위는 어두운 네이비, 아래는 왼쪽 골드 · 가운데 밝은 회청 · 오른쪽 라벤더 */
+    .apple-grad {
+        background-image:
+            linear-gradient(180deg, #262C3C 0%, #2E3546 35%, rgba(46, 53, 70, 0) 80%),
+            linear-gradient(90deg, #B49F62 0%, #8E97AB 50%, #8B87C9 100%);
+    }
+
+    /* 다크 테마: 위는 밝은 은색, 아래는 같은 세 방향 색을 밝게 */
+    html[data-theme="dark"] .apple-grad {
+        background-image:
+            linear-gradient(180deg, #EEF0F6 0%, #DDE1EB 35%, rgba(221, 225, 235, 0) 80%),
+            linear-gradient(90deg, #E2CB86 0%, #B8C2D8 50%, #B3AEF0 100%);
     }
 </style>
 <header class="post-header">
@@ -1104,32 +1132,32 @@ document.addEventListener('DOMContentLoaded', function(event) {
       <div>Related Articles</div>
       <ul>
         <li class="">
-          <a class="post-link" href="/en/Homes/Berlin/Markthalle_Neun/" title="Markthalle Neun">
-            Markthalle Neun<!-- <span class="post-badges">
+          <a class="post-link" href="/en/Travel/Europe/Valencia/" title="Valencia, Spain">
+            Valencia, Spain<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
 </a>
         </li>
 <li class="">
-          <a class="post-link" href="/en/%EA%B8%80/%ED%95%99%EA%B5%90/%EB%82%9C%EB%A1%9C/" title="Stove">
-            Stove<!-- <span class="post-badges">
-  <span class="post-badge badge-top">TOP</span>
-  <span class="post-badge badge-new">NEW</span>
-</span> -->
-</a>
-        </li>
-<li class="top-post">
-          <a class="post-link" href="/en/Book/Literature/One_Dimensional/" title="I Want to Be One-Dimentional">
-            I Want to Be One-Dimentional<!-- <span class="post-badges">
+          <a class="post-link" href="/en/Travel/Europe/Weert/" title="Weert, The Netherlands">
+            Weert, The Netherlands<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
 </a>
         </li>
 <li class="">
-          <a class="post-link" href="/en/Homes/Aachen/Aufenthaltserlaubnis/" title="Student Residence Permit in Germany">
-            Student Residence Permit in Germany<!-- <span class="post-badges">
+          <a class="post-link" href="/en/Homes/Berlin/Cosmetic_Products/" title="한국에서 쓰던 화장품 대체품 찾기">
+            한국에서 쓰던 화장품 대체품 찾기<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a>
+        </li>
+<li class="">
+          <a class="post-link" href="/en/Travel/Europe/Wannsee/" title="Wannsee, Germany">
+            Wannsee, Germany<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
