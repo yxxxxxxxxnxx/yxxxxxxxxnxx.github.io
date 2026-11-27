@@ -1,9 +1,7 @@
-// 리퀴드 글래스 느낌의 버튼 (iOS 26 스타일 근사): 뒤 배경을 살짝 흐리고 채도를 올린 반투명 유리 +
-// 가는 밝은 테두리 + 위쪽 안쪽 하이라이트 + 부드러운 그림자. backdrop-filter만 써서 Safari·Chrome 모두 같은 모습.
-// 테두리는 크기가 바뀌지 않도록 border 대신 안쪽 그림자로 그린다.
+// 리퀴드 글래스 버튼
 %liquid-glass {
   background-color: rgba(#fff, 0.22);
-  -webkit-backdrop-filter: blur(4px) saturate(160%);   // liquid-glass-buttons.js의 FALLBACK과 같게
+  -webkit-backdrop-filter: blur(4px) saturate(160%);
   backdrop-filter: blur(4px) saturate(160%);
   box-shadow:
     inset 0 0 0 1px rgba(#fff, 0.45),      // 테두리
@@ -13,10 +11,9 @@
   color: $text-color;
 }
 
-// Chrome·Edge에서 엔진이 실제 굴절을 켰을 때 (liquid-glass-buttons.js가 .is-refracting을 붙인다):
-// 굴절이 잘 보이도록 유리 색을 엷게 하고, 테두리 반사는 엔진이 그리므로 안쪽 하이라이트는 뺀다.
+// Chrome·Edge 굴절
 %liquid-glass-refracting {
-  background-color: rgba(#fff, 0.16);   // 어두운 사진 위에서도 어두운 화살표가 보일 만큼
+  background-color: rgba(#fff, 0.16);
   box-shadow:
     inset 0 0 0 1px rgba(#fff, 0.35),
     0 8px 24px rgba(#000, 0.18);
@@ -32,7 +29,7 @@
   color: $dark-text-color;
 }
 
-// 버튼 아이콘 크기 (to-the-top, 패널 내비게이션)
+// 버튼 아이콘 크기
 :root {
   --button-icon-size: 20px;
 }
@@ -46,7 +43,7 @@
   width: 64px;
   height: 64px;
   border-radius: 32px;
-  // viewport-fit=cover: iPhone 하단 주소창·홈 인디케이터, 가로 화면의 노치를 피한다
+  // 안전 영역
   right: calc(60px + env(safe-area-inset-right));
   bottom: calc(48px + env(safe-area-inset-bottom));
   cursor: pointer;
@@ -88,13 +85,11 @@ html[data-theme="dark"] {
 }
 
 
-// 홈 전용: 패널(show-window, top-panel, 카테고리, 푸터) 사이를 오가는 위/아래 버튼.
-// click-to-top 바로 위($spacing-unit * 2 간격)에 놓는 위아래로 긴 버블 하나 (리퀴드 글래스도 하나).
-// 높이 = click-to-top 지름 × 2 - $spacing-unit * 2, 위·아래 버튼이 반씩 나눈다.
+// 패널 내비게이션 버튼 (홈 전용)
 $panel-nav-trim: $spacing-unit * 2;
 
 .panel-nav {
-  $size: 64px;   // click-to-top 지름
+  $size: 64px;
 
   display: flex;
   flex-direction: column;
@@ -104,13 +99,12 @@ $panel-nav-trim: $spacing-unit * 2;
   height: $size * 2 - $panel-nav-trim;
   right: calc(60px + env(safe-area-inset-right));
   bottom: calc(#{48px + $size + $spacing-unit * 2} + env(safe-area-inset-bottom));
-  border-radius: 9999px;   // 최댓값: 위아래 끝이 반원
+  border-radius: 9999px;
   @extend %liquid-glass;
   overflow: hidden;
   user-select: none;
   z-index: 10;
-  // 나타날 때: 배경과 아래 화살표가 먼저 떠오르고(ease-out으로 감속) 0.1초 뒤 위 화살표, 다시 0.1초 뒤 show-window 타이포 로고.
-  // 사라질 때(역순): 로고 → 0.1초 뒤 위 화살표 → 0.1초 뒤 아래 화살표와 배경이 가라앉는다(ease-in으로 가속).
+  // 등장 애니메이션
   $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   $ease-in:  cubic-bezier(0.55, 0, 1, 0.45);
 
@@ -131,14 +125,14 @@ $panel-nav-trim: $spacing-unit * 2;
     font-size: var(--button-icon-size);
     cursor: pointer;
 
-    // 화살표 아이콘 (FontAwesome이 <i>를 <svg>로 바꿀 수 있어 자식 요소 전체를 대상으로 한다)
+    // 화살표 아이콘
     & > * {
       transition:
         opacity 0.3s $ease-out,
         transform 0.3s $ease-out;
     }
 
-    // 비활성: 화살표만 흐리게
+    // 비활성
     &:disabled {
       cursor: default;
 
@@ -152,7 +146,7 @@ $panel-nav-trim: $spacing-unit * 2;
     transition-delay: 0.1s;
   }
 
-  // 휠을 돌리거나 손가락으로 끄는 동안 감추고, 멈춘 뒤 1초가 지나면 다시 보인다 (scroll-sync.js)
+  // 스크롤 중 감춤
   &.is-scrolling {
     opacity: 0;
     pointer-events: none;

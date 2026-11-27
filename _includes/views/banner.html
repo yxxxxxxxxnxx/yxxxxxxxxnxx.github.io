@@ -20,7 +20,7 @@
     html[data-scroll-status="top"] .page-banner {
       height: {{ banner_height }};
     }
-    /* 화면 위아래로 BLEED만큼 더 크게: iOS Safari 상태바·주소창 뒤까지 배너가 비친다 (아래 스크립트) */
+    /* 배너 BLEED */
     html[data-banner-bleed][data-scroll-status="top"] .page-banner {
       height: calc({{ banner_height }} + var(--banner-bleed) * 2);
     }
@@ -88,9 +88,7 @@
   </section>
 
   <script>
-    // 배너 화면 채우기 (default.html의 data-banner-bleed, 홈 show-window와 같은 방식):
-    // iOS Safari는 문서가 맨 위(스크롤 0)이면 상태바 뒤에 비출 내용이 없어 단색 띠를 그린다. 배너를 위로 BLEED만큼
-    // 더 그려 두고 문서를 그만큼 내린 채 시작하며, 그 위로는 올라가지 않는다. 헤더 높이·'top' 판정도 이 위치 기준이다.
+    // 배너 화면 채우기 (BLEED)
     (function () {
       var root = document.documentElement;
       if (!root.hasAttribute("data-banner-bleed")) return;
@@ -99,16 +97,14 @@
 
       if (!location.hash && window.scrollY < bleed) window.scrollTo(0, bleed);
 
-      // BLEED 위로 넘어간 오버스크롤을 매 scroll 이벤트마다 scrollTo로 즉시 되돌리면,
-      // 사용자의 연속 입력(관성·트랙패드·고무줄 스크롤)과 매 프레임 충돌해 화면이 덜덜 떨린다.
-      // 대신 스크롤이 '멈춘 뒤' 한 번만 제자리로 되돌려, 제스처 중에는 자유롭게 움직이게 한다.
-      var correcting = false;   // 우리가 되돌리는 중에 생기는 scroll 이벤트는 무시
+      // 오버스크롤 복원
+      var correcting = false;
       var settleTimer = null;
       window.addEventListener("scroll", function () {
         if (correcting) return;
-        if (window.scrollY >= bleed - 1) return;       // 잠금 위치 이하면 보정 불필요
+        if (window.scrollY >= bleed - 1) return;
         if (settleTimer) clearTimeout(settleTimer);
-        settleTimer = setTimeout(function () {         // 더 이상 스크롤 이벤트가 없으면 = 멈춤
+        settleTimer = setTimeout(function () {
           settleTimer = null;
           if (window.scrollY >= bleed - 1) return;
           correcting = true;

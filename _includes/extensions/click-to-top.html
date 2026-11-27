@@ -1,7 +1,7 @@
 <div id="click-to-top" class="click-to-top">
   <i class="fa-solid fa-chevron-up"></i>
 </div>
-{%- comment -%} 리퀴드 글래스: 이 버튼과 (홈의) 패널 내비게이션 버튼에 적용. 모듈 스크립트라 문서를 다 읽은 뒤 실행된다 {%- endcomment -%}
+{%- comment -%} 리퀴드 글래스 {%- endcomment -%}
 <script type="module" src="{{ '/assets/js/liquid-glass-buttons.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script>
   (function () {
@@ -69,7 +69,7 @@
         return;
       }
 
-      // 배너 화면 채우기 페이지의 맨 위는 BLEED 위치 (banner.html)
+      // 배너 페이지 맨 위 위치
       const pageTop = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--banner-bleed')) || 0;
       if (typeof smoothScrollTo === 'function') {
         smoothScrollTo(pageTop);

@@ -28,7 +28,7 @@
     {%- if post_image and post_image != 'NO_EXCERPT_IMAGE' -%}
     <div class="post-image-container">
       <a class="post-image" href="{{ post_url }}">
-        {%- comment -%} 배경 이미지가 아니라 img: 화면(패널)에 가까워질 때만 받는다 (loading="lazy") {%- endcomment -%}
+        {%- comment -%} 썸네일 지연 로딩 {%- endcomment -%}
         <img class="no-photo-swipe" src="{{ post_image | relative_url }}" alt="{{ post.title | escape }}" loading="lazy" decoding="async">
 
       </a>
@@ -52,6 +52,10 @@
     </div>
     {%- endif-%}
     <div class="element-container">
+      {%- capture series_html -%}{%- include views/post-series.html -%}{%- endcapture -%}
+      {%- if series_html != '' -%}
+      <div class="series-container">{{ series_html }}</div>
+      {%- endif -%}
       <div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="{{ post_url }}">

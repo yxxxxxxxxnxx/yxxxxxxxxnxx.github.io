@@ -1,19 +1,6 @@
 # frozen_string_literal: true
 #
-# 검색·공유용 문서 정보 (jekyll-seo-tag, _includes/seo-i18n.html이 쓴다).
-#
-# translations: 같은 글의 번역이 있는 언어 목록 (hreflang).
-#   polyglot은 :post_read 훅에서 활성 언어가 아닌 문서를 걸러 내므로, 그보다 먼저(priority: :high) 모든 언어의
-#   문서를 보고 기록해 둔다. 같은 글인지는 polyglot과 같은 기준(page_id, 없으면 url)으로 판단한다.
-#
-# image: 링크 미리보기(og:image) 사진. front matter에 image가 없으면
-#   assets/og/<배너 폴더 이름>.jpg (_tools/make-og-images.sh가 배너로 만든 1200px JPEG)를 쓰고,
-#   배너가 없는 페이지(홈 등)는 assets/og/home.jpg를 쓴다. 대부분의 SNS·메신저가 AVIF 미리보기를 못 하기 때문이다.
-#
-# canonical_url: jekyll-seo-tag가 쓰는 대표 주소. 언어마다 따로 정해야 해서 렌더 직전에 넣는다.
-#   번역이 없어 기본 언어 글을 /en/ 아래에도 그대로 만든 페이지(rendered_lang ≠ active_lang)는 원래 주소를,
-#   나머지는 지금 언어의 주소(기본 언어가 아니면 /en/ 등)를 가리킨다.
-#   polyglot은 rel="canonical" 바로 뒤의 href에는 /en/을 붙이지 않으므로 이 값이 그대로 나간다.
+# 검색·공유용 문서 정보
 Jekyll::Hooks.register [:pages, :documents], :pre_render do |doc, payload|
   site    = doc.site
   default = site.config["default_lang"] || "en"

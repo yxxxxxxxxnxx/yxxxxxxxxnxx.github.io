@@ -1,0 +1,79 @@
+{%- comment -%} Related Articles {%- endcomment -%}
+
+{%- assign related_limit = include.limit | default: 4 -%}
+{%- assign cur_lang = site.active_lang | default: site.default_lang -%}
+
+{%- comment -%} 현재 글 Series {%- endcomment -%}
+{%- assign cur_series = page.series | default: page.Series -%}
+{%- if cur_series.first -%}
+  {%- assign cur_series_list = cur_series -%}
+{%- elsif cur_series -%}
+  {%- assign cur_series_list = cur_series | split: '|||' -%}
+{%- else -%}
+  {%- assign cur_series_list = '' | split: '' -%}
+{%- endif -%}
+
+{%- assign cur_subcat = page.subcategories | join: ',' | strip -%}
+{%- assign cur_tags = page.tags | default: '' -%}
+
+{%- assign related_posts = site.posts -%}
+{%- assign related_keys = '' | split: '' -%}
+
+{%- for p in related_posts -%}
+  {%- if p.url == page.url -%}{%- continue -%}{%- endif -%}
+
+  {%- assign score = 0 -%}
+
+  {%- comment -%} Series {%- endcomment -%}
+  {%- assign p_series = p.series | default: p.Series -%}
+  {%- if p_series and cur_series_list.size > 0 -%}
+    {%- if p_series.first -%}
+      {%- assign p_series_list = p_series -%}
+    {%- else -%}
+      {%- assign p_series_list = p_series | split: '|||' -%}
+    {%- endif -%}
+    {%- for s in p_series_list -%}
+      {%- if cur_series_list contains s -%}
+        {%- assign score = score | plus: 1000 -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+
+  {%- comment -%} 하위 카테고리 {%- endcomment -%}
+  {%- assign p_subcat = p.subcategories | join: ',' | strip -%}
+  {%- if cur_subcat != '' and p_subcat == cur_subcat -%}
+    {%- assign score = score | plus: 100 -%}
+  {%- endif -%}
+
+  {%- comment -%} 겹치는 태그 {%- endcomment -%}
+  {%- assign tag_hits = 0 -%}
+  {%- for t in p.tags -%}
+    {%- if cur_tags contains t -%}
+      {%- assign tag_hits = tag_hits | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if tag_hits > 99 -%}{%- assign tag_hits = 99 -%}{%- endif -%}
+  {%- assign score = score | plus: tag_hits -%}
+
+  {%- comment -%} 언어 조건 {%- endcomment -%}
+  {%- assign p_lang = p.lang | default: site.default_lang -%}
+  {%- if p_lang != cur_lang -%}
+    {%- unless p.categories contains 'Travel' and score > 0 -%}{%- continue -%}{%- endunless -%}
+  {%- endif -%}
+
+  {%- comment -%} 정렬 키 {%- endcomment -%}
+  {%- assign score_key = score | plus: 10000 -%}
+  {%- assign date_key = p.date | date: '%Y%m%d%H%M%S' -%}
+  {%- assign idx_key = forloop.index0 | plus: 10000 -%}
+  {%- capture key -%}{{ score_key }}-{{ date_key }}-{{ idx_key }}{%- endcapture -%}
+  {%- assign related_keys = related_keys | push: key -%}
+{%- endfor -%}
+
+{%- assign related_keys = related_keys | sort | reverse -%}
+
+{%- assign related_picked = '' | split: '' -%}
+{%- for key in related_keys limit: related_limit -%}
+  {%- assign idx = key | split: '-' | last | minus: 10000 -%}
+  {%- assign related_picked = related_picked | push: related_posts[idx] -%}
+{%- endfor -%}

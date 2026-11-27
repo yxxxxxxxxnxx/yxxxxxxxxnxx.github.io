@@ -1,0 +1,12 @@
+{%- comment -%} Series 박스 {%- endcomment -%}
+{%- assign series = post.series | default: post.Series -%}
+{%- if series and series != empty -%}
+  {%- if series.first -%}
+    {%- assign series_list = series -%}
+  {%- else -%}
+    {%- assign series_list = series | split: '|||' -%}
+  {%- endif -%}
+  {%- for s in series_list -%}
+    <span class="post-series"><span class="post-series-text">{{ s | escape }}</span></span>
+  {%- endfor -%}
+{%- endif -%}

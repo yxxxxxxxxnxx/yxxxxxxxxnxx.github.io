@@ -14,11 +14,7 @@
         box-decoration-break: clone;
     }
 
-    /*
-     * Siri 파형: 겹치는 색 띠를 위에서 아래로 쌓는다.
-     * 위쪽 띠는 주황·빨강, 아래쪽 띠는 파랑·시안·초록, 오른쪽 끝은 보라.
-     * 띠가 만나는 경계에 흰빛 하이라이트를 얹어 가장자리를 밝게 한다.
-     */
+    /* Siri 파형 */
     .siri-grad {
         background-color: #22C7E0;
         background-image:
@@ -36,14 +32,14 @@
             linear-gradient(90deg, #2459F2 0%, #22C7E0 40%, #F7921E 62%, #E8282B 80%, #A974F0 100%);
     }
 
-    /* Apple Intelligence 로고: 위는 어두운 네이비, 아래는 왼쪽 골드 · 가운데 밝은 회청 · 오른쪽 라벤더 */
+    /* Apple Intelligence */
     .apple-grad {
         background-image:
             linear-gradient(180deg, #262C3C 0%, #2E3546 35%, rgba(46, 53, 70, 0) 80%),
             linear-gradient(90deg, #B49F62 0%, #8E97AB 50%, #8B87C9 100%);
     }
 
-    /* 다크 테마: 위는 밝은 은색, 아래는 같은 세 방향 색을 밝게 */
+    /* 다크 테마 */
     html[data-theme="dark"] .apple-grad {
         background-image:
             linear-gradient(180deg, #EEF0F6 0%, #DDE1EB 35%, rgba(221, 225, 235, 0) 80%),

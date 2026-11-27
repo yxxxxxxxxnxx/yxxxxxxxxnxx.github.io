@@ -67,8 +67,8 @@ sidebar:
     <div class="post-related">
       <div>Related Articles</div>
       <ul>
-        {% assign posts = site[page.collection] | sample:4 %}
-        {%- for post in posts -%}
+        {%- include views/related-posts.html limit=4 -%}
+        {%- for post in related_picked -%}
           {%- assign post_item_class = "" -%}
           {%- if post.top -%}
             {%- assign post_item_class = "top-post" -%}
