@@ -6,9 +6,10 @@ lang: ko
 permalink: /Travel/Europe/Seville-Malaga/
 categories: Travel
 subcategories: Europe
-tags: Sevilla Málaga España Seville Malaga Spain
+tags: Sevilla Málaga España Seville Malaga Spain Andalucía Andalucia
 banner:
     image: /assets/att/2025-03-18-Seville-Malaga/banner.avif
+Series: Algarve + Andalucía
 ---
 
 ## Sevilla

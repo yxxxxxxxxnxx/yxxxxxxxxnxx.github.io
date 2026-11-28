@@ -1,14 +1,15 @@
 ---
 layout: post
-title: Dubrovnik, Croatia (Sailing Trip)
+title: Dubrovnik, Croatia
 subtitle: Dubrovnik, Hrvatska
 lang: ko
 permalink: /Travel/Europe/Dubrovnik/
 categories: Travel
 subcategories: Europe
-tags: Dubrovnik Hrvatska Croatia
+tags: Dubrovnik Hrvatska Croatia Sailing
 banner:
     image: /assets/att/2025-07-05-Dubrovnik/banner.avif
+Series: Sailing Trip
 ---
 
 ## Dubrovnik

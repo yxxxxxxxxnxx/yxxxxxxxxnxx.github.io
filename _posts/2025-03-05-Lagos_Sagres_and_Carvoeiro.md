@@ -5,9 +5,10 @@ lang: ko
 permalink: /Travel/Europe/Lagos-Sagres-Carvoeiro/
 categories: Travel
 subcategories: Europe
-tags: Lagos Sagres Carvoeiro Portugal
+tags: Lagos Sagres Carvoeiro Portugal Algarve
 banner:
     image: /assets/att/2025-03-05-Lagos-Sagres-Carvoeiro/banner.avif
+Series: Algarve + Andalucía
 ---
 
 ## FAO
