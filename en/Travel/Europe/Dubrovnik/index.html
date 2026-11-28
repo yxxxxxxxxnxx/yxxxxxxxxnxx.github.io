@@ -7,9 +7,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="google-translate-customization" content="108d9124921d80c3-80e20d618ff053c8-g4f02ec6f3dba68b7-c">
 <!-- Begin Jekyll SEO tag v2.8.0 -->
-<title>Dubrovnik, Croatia (Sailing Trip) | yxxxxxxxxnxx</title>
+<title>Dubrovnik, Croatia | yxxxxxxxxnxx</title>
 <meta name="generator" content="Jekyll v4.4.1">
-<meta property="og:title" content="Dubrovnik, Croatia (Sailing Trip)">
+<meta property="og:title" content="Dubrovnik, Croatia">
 <meta name="author" content="yxxxxxxxxnxx">
 <meta property="og:locale" content="ko">
 <meta name="description" content="Dubrovnik">
@@ -22,15 +22,15 @@
 <meta property="article:published_time" content="2025-07-05T00:00:00+00:00">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="twitter:image" content="https://yxxxxxxxxnxx.github.io/assets/og/2025-07-05-Dubrovnik.jpg">
-<meta property="twitter:title" content="Dubrovnik, Croatia (Sailing Trip)">
+<meta property="twitter:title" content="Dubrovnik, Croatia">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"yxxxxxxxxnxx"},"dateModified":"2025-07-05T00:00:00+00:00","datePublished":"2025-07-05T00:00:00+00:00","description":"Dubrovnik","headline":"Dubrovnik, Croatia (Sailing Trip)","image":"https://yxxxxxxxxnxx.github.io/assets/og/2025-07-05-Dubrovnik.jpg","mainEntityOfPage":{"@type":"WebPage","@id":"https://yxxxxxxxxnxx.github.io/Travel/Europe/Dubrovnik/"},"url":"https://yxxxxxxxxnxx.github.io/Travel/Europe/Dubrovnik/"}</script>
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"yxxxxxxxxnxx"},"dateModified":"2025-07-05T00:00:00+00:00","datePublished":"2025-07-05T00:00:00+00:00","description":"Dubrovnik","headline":"Dubrovnik, Croatia","image":"https://yxxxxxxxxnxx.github.io/assets/og/2025-07-05-Dubrovnik.jpg","mainEntityOfPage":{"@type":"WebPage","@id":"https://yxxxxxxxxnxx.github.io/Travel/Europe/Dubrovnik/"},"url":"https://yxxxxxxxxnxx.github.io/Travel/Europe/Dubrovnik/"}</script>
 <!-- End Jekyll SEO tag -->
 <link rel="icon" href="">
   <script src="https://kit.fontawesome.com/e6721a0674.js" crossorigin="anonymous"></script>
   <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"> -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/typeface-noto-sans@0.0.72/index.min.css">
-<link rel="stylesheet" href="/assets/css/main.css?v=1795733585">
+<link rel="stylesheet" href="/assets/css/main.css?v=1795873524">
   <script src="/assets/js/main.js"></script>
   <script src="/assets/js/avif.js"></script><link type="application/atom+xml" rel="alternate" href="https://yxxxxxxxxnxx.github.io/en/feed.xml" title="yxxxxxxxxnxx">
 <!-- Google tag (gtag.js)
@@ -206,8 +206,8 @@ document.addEventListener('DOMContentLoaded', function(event) {
     }
 
     const imgEls = [];
-    // no-photo-swipe: 링크로 감싸지 않을 이미지 (예: 홈 show-window 배경, 홈 포스트 썸네일)
-    // width·height 속성(_plugins/image-attrs.rb가 넣는 실제 크기)이 있으면 그 크기로 연다: lazy 이미지는 아직 안 받았을 수 있다
+    // 링크 제외 이미지
+    // 실제 크기로 열기
     const els = galleryEl.querySelectorAll("img:not(.emoji):not(.no-photo-swipe)");
     els.forEach((el) => {
       if (el.src.trim() == "") {
@@ -444,15 +444,14 @@ document.addEventListener('DOMContentLoaded', function(event) {
     var no = popup.querySelector(".lang-popup-no");
     var remember = popup.querySelector(".lang-popup-remember input");
 
-    // 영어 페이지의 한국어 링크([data-lang-ko])를 누르면 이번 방문 동안 한국어에 머문다
+    // 한국어 링크 → 한국어 유지
     if (!isKo) {
       document.addEventListener("click", function (e) {
         if (e.target.closest && e.target.closest("[data-lang-ko]")) set("sessionStorage", STAY_KO, "1");
       });
     }
 
-    // 메뉴 링크는 줄 안(inline) 상자라 위아래 안쪽 여백이 .trigger 높이 밖으로 나온다.
-    // 팝업 위끝을 링크 아래 테두리에 맞추고, 그 아래 간격은 CSS margin-top이 준다.
+    // 팝업 위치
     function place() {
       var link = popup.parentNode.querySelector(".trigger > .page-link:last-child");
       if (!link || popup.hidden) return;
@@ -472,7 +471,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
       setTimeout(function () { popup.hidden = true; }, 200);
     }
 
-    // 체크했으면 고른 언어를 남기고, 안 했으면 지운다 (다음 방문에 다시 묻는다)
+    // 선택 기억
     function save(lang) {
       if (remember.checked) set("localStorage", PREF, lang);
       else remove("localStorage", PREF);
@@ -482,17 +481,17 @@ document.addEventListener('DOMContentLoaded', function(event) {
       save("en");
       remove("sessionStorage", STAY_KO);
       set("sessionStorage", DISMISSED, "1");
-      if (!isKo) close(); // 한국어 페이지에서는 링크가 영어 페이지로 옮긴다
+      if (!isKo) close();
     });
     no.addEventListener("click", function () {
       save("ko");
       set("sessionStorage", DISMISSED, "1");
-      if (isKo) close(); // 영어 페이지에서는 링크가 한국어 페이지로 옮긴다
+      if (isKo) close();
     });
-    // 닫기: 기억은 그대로 두고 닫기만 한다
+    // 닫기
     popup.querySelector(".lang-popup-close").addEventListener("click", close);
 
-    // 푸터 "Language setting": 지금 기억을 체크박스에 보여 주고 띄운다. 헤더가 스크롤로 숨어 있으면 꺼낸다.
+    // 푸터 Language setting
     window.openLangPopup = function () {
       remember.checked = !!get("localStorage", PREF);
       var root = document.documentElement;
@@ -500,7 +499,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
       open();
     };
 
-    // 저절로 띄우기·자동 이동은 한국어 페이지에서만
+    // 자동 표시·이동 (한국어 페이지)
     if (!isKo || get("sessionStorage", STAY_KO)) return;
     var pref = get("localStorage", PREF);
     if (pref === "en") { location.replace(yes.href + location.search + location.hash); return; }
@@ -527,7 +526,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
           set("sessionStorage", COUNTRY, country);
           showFor(country);
         })
-        .catch(function () {}); // 조회 실패 시 띄우지 않는다
+        .catch(function () {});
     }
   })();
 </script>
@@ -544,7 +543,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
     function storeScrollData() {
       var y = getScrollPos().y;documentElement.setAttribute("data-header-transparent", "");var scrollStatus = "";
 
-      // 배너 화면 채우기 페이지는 문서가 BLEED만큼 내려간 위치가 맨 위다 (banner.html)
+      // 배너 페이지 맨 위 위치
       var topY = parseFloat(getComputedStyle(documentElement).getPropertyValue("--banner-bleed")) || 0;
 
       if (y <= topY + 1) {
@@ -569,7 +568,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
 
   function setHeaderOffset() {
     var headerHeight = document.querySelector('header.site-header').offsetHeight;
-    // 스크롤 중 감춘 상태(display: none)에서는 높이가 0이므로 건너뛴다
+    // 숨김 상태 건너뛰기
     if (headerHeight > 0) document.documentElement.style.setProperty('--header-height', headerHeight + 'px');
   }
   document.addEventListener('DOMContentLoaded', setHeaderOffset);
@@ -708,7 +707,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
     html[data-scroll-status="top"] .page-banner {
       height: 100vh;
     }
-    /* 화면 위아래로 BLEED만큼 더 크게: iOS Safari 상태바·주소창 뒤까지 배너가 비친다 (아래 스크립트) */
+    /* 배너 BLEED */
     html[data-banner-bleed][data-scroll-status="top"] .page-banner {
       height: calc(100vh + var(--banner-bleed) * 2);
     }
@@ -730,9 +729,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   </section>
 
   <script>
-    // 배너 화면 채우기 (default.html의 data-banner-bleed, 홈 show-window와 같은 방식):
-    // iOS Safari는 문서가 맨 위(스크롤 0)이면 상태바 뒤에 비출 내용이 없어 단색 띠를 그린다. 배너를 위로 BLEED만큼
-    // 더 그려 두고 문서를 그만큼 내린 채 시작하며, 그 위로는 올라가지 않는다. 헤더 높이·'top' 판정도 이 위치 기준이다.
+    // 배너 화면 채우기 (BLEED)
     (function () {
       var root = document.documentElement;
       if (!root.hasAttribute("data-banner-bleed")) return;
@@ -741,16 +738,14 @@ document.addEventListener('DOMContentLoaded', function(event) {
 
       if (!location.hash && window.scrollY < bleed) window.scrollTo(0, bleed);
 
-      // BLEED 위로 넘어간 오버스크롤을 매 scroll 이벤트마다 scrollTo로 즉시 되돌리면,
-      // 사용자의 연속 입력(관성·트랙패드·고무줄 스크롤)과 매 프레임 충돌해 화면이 덜덜 떨린다.
-      // 대신 스크롤이 '멈춘 뒤' 한 번만 제자리로 되돌려, 제스처 중에는 자유롭게 움직이게 한다.
-      var correcting = false;   // 우리가 되돌리는 중에 생기는 scroll 이벤트는 무시
+      // 오버스크롤 복원
+      var correcting = false;
       var settleTimer = null;
       window.addEventListener("scroll", function () {
         if (correcting) return;
-        if (window.scrollY >= bleed - 1) return;       // 잠금 위치 이하면 보정 불필요
+        if (window.scrollY >= bleed - 1) return;
         if (settleTimer) clearTimeout(settleTimer);
-        settleTimer = setTimeout(function () {         // 더 이상 스크롤 이벤트가 없으면 = 멈춤
+        settleTimer = setTimeout(function () {
           settleTimer = null;
           if (window.scrollY >= bleed - 1) return;
           correcting = true;
@@ -913,7 +908,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
 --><div id="click-to-top" class="click-to-top">
   <i class="fa-solid fa-chevron-up"></i>
 </div>
-<script type="module" src="/assets/js/liquid-glass-buttons.js?v=1795733585"></script>
+<script type="module" src="/assets/js/liquid-glass-buttons.js?v=1795873524"></script>
 <script>
   (function () {
     const clickToTop = document.getElementById('click-to-top');
@@ -980,7 +975,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
         return;
       }
 
-      // 배너 화면 채우기 페이지의 맨 위는 BLEED 위치 (banner.html)
+      // 배너 페이지 맨 위 위치
       const pageTop = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--banner-bleed')) || 0;
       if (typeof smoothScrollTo === 'function') {
         smoothScrollTo(pageTop);
@@ -1012,7 +1007,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
     Sorry, this post is currently unavailable in English.
 </div>
 <header class="post-header">
-  <h1 class="post-title p-name" itemprop="name headline">Dubrovnik, Croatia (Sailing Trip)</h1>
+  <h1 class="post-title p-name" itemprop="name headline">Dubrovnik, Croatia</h1>
 <h2 class="post-subtitle">Dubrovnik, Hrvatska</h2>
 <div class="post-meta">
     <time class="dt-published" datetime="2025-07-05T00:00:00+00:00" itemprop="datePublished"><i class="fa fa-calendar"></i> 2025-07-05
@@ -1053,7 +1048,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
     <span class="post-reading-time left-vsplit"><i class="fa fa-clock-o"></i> About 1 min</span>
   </div>
 <div class="post-tags">
-<a class="post-tag" href="/en/tags/#Dubrovnik">#Dubrovnik</a><a class="post-tag" href="/en/tags/#Hrvatska">#Hrvatska</a><a class="post-tag" href="/en/tags/#Croatia">#Croatia</a>
+<a class="post-tag" href="/en/tags/#Dubrovnik">#Dubrovnik</a><a class="post-tag" href="/en/tags/#Hrvatska">#Hrvatska</a><a class="post-tag" href="/en/tags/#Croatia">#Croatia</a><a class="post-tag" href="/en/tags/#Sailing">#Sailing</a>
 </div>
 <div class="wavy-line"></div>
 
@@ -1064,161 +1059,161 @@ document.addEventListener('DOMContentLoaded', function(event) {
     <div class="post-content e-content" itemprop="articleBody">
 
       <h2 id="dubrovnik">Dubrovnik</h2>
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4734.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 1"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4734.avif" alt="Dubrovnik, Croatia 사진 1"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4737.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 2"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4737.avif" alt="Dubrovnik, Croatia 사진 2"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4738.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 3"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4738.avif" alt="Dubrovnik, Croatia 사진 3"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4739.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 4"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4739.avif" alt="Dubrovnik, Croatia 사진 4"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4745.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 5"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4745.avif" alt="Dubrovnik, Croatia 사진 5"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4746.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 6"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4746.avif" alt="Dubrovnik, Croatia 사진 6"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4747.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 7"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4747.avif" alt="Dubrovnik, Croatia 사진 7"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4749.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 8"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4749.avif" alt="Dubrovnik, Croatia 사진 8"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4756.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 9"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4756.avif" alt="Dubrovnik, Croatia 사진 9"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4757.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 10"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4757.avif" alt="Dubrovnik, Croatia 사진 10"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4763.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 11"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4763.avif" alt="Dubrovnik, Croatia 사진 11"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4765.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 12"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4765.avif" alt="Dubrovnik, Croatia 사진 12"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4768.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 13"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4768.avif" alt="Dubrovnik, Croatia 사진 13"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4770.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 14"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4770.avif" alt="Dubrovnik, Croatia 사진 14"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4772.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 15"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4772.avif" alt="Dubrovnik, Croatia 사진 15"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4775.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 16"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4775.avif" alt="Dubrovnik, Croatia 사진 16"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4779.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 17"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4779.avif" alt="Dubrovnik, Croatia 사진 17"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4780.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 18"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4780.avif" alt="Dubrovnik, Croatia 사진 18"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4791.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 19"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4791.avif" alt="Dubrovnik, Croatia 사진 19"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4800.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 20"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4800.avif" alt="Dubrovnik, Croatia 사진 20"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4804.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 21"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4804.avif" alt="Dubrovnik, Croatia 사진 21"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4805.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 22"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4805.avif" alt="Dubrovnik, Croatia 사진 22"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4816.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 23"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4816.avif" alt="Dubrovnik, Croatia 사진 23"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4819.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 24"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4819.avif" alt="Dubrovnik, Croatia 사진 24"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4823.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 25"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4823.avif" alt="Dubrovnik, Croatia 사진 25"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4824.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 26"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4824.avif" alt="Dubrovnik, Croatia 사진 26"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4829.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 27"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4829.avif" alt="Dubrovnik, Croatia 사진 27"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4830.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 28"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4830.avif" alt="Dubrovnik, Croatia 사진 28"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4832.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 29"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4832.avif" alt="Dubrovnik, Croatia 사진 29"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4833.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 30"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4833.avif" alt="Dubrovnik, Croatia 사진 30"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4834.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 31"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4834.avif" alt="Dubrovnik, Croatia 사진 31"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4838.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 32"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4838.avif" alt="Dubrovnik, Croatia 사진 32"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4839.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 33"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4839.avif" alt="Dubrovnik, Croatia 사진 33"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4840.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 34"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4840.avif" alt="Dubrovnik, Croatia 사진 34"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4841.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 35"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4841.avif" alt="Dubrovnik, Croatia 사진 35"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4842.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 36"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4842.avif" alt="Dubrovnik, Croatia 사진 36"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4843.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 37"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4843.avif" alt="Dubrovnik, Croatia 사진 37"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4849.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 38"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4849.avif" alt="Dubrovnik, Croatia 사진 38"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4860.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 39"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4860.avif" alt="Dubrovnik, Croatia 사진 39"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4873.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 40"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4873.avif" alt="Dubrovnik, Croatia 사진 40"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4875.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 41"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4875.avif" alt="Dubrovnik, Croatia 사진 41"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4876.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 42"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4876.avif" alt="Dubrovnik, Croatia 사진 42"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4883.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 43"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4883.avif" alt="Dubrovnik, Croatia 사진 43"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4889.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 44"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4889.avif" alt="Dubrovnik, Croatia 사진 44"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4893.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 45"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4893.avif" alt="Dubrovnik, Croatia 사진 45"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4928.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 46"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_4928.avif" alt="Dubrovnik, Croatia 사진 46"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5012.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 47"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5012.avif" alt="Dubrovnik, Croatia 사진 47"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5013.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 48"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5013.avif" alt="Dubrovnik, Croatia 사진 48"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5026.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 49"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5026.avif" alt="Dubrovnik, Croatia 사진 49"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5036.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 50"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5036.avif" alt="Dubrovnik, Croatia 사진 50"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5101.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 51"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5101.avif" alt="Dubrovnik, Croatia 사진 51"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5129.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 52"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5129.avif" alt="Dubrovnik, Croatia 사진 52"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5156.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 53"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5156.avif" alt="Dubrovnik, Croatia 사진 53"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5190.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 54"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5190.avif" alt="Dubrovnik, Croatia 사진 54"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5289.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 55"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5289.avif" alt="Dubrovnik, Croatia 사진 55"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5294.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 56"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5294.avif" alt="Dubrovnik, Croatia 사진 56"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5320.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 57"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5320.avif" alt="Dubrovnik, Croatia 사진 57"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5327.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 58"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5327.avif" alt="Dubrovnik, Croatia 사진 58"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5331.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 59"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5331.avif" alt="Dubrovnik, Croatia 사진 59"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5332.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 60"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5332.avif" alt="Dubrovnik, Croatia 사진 60"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5341.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 61"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5341.avif" alt="Dubrovnik, Croatia 사진 61"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5349.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 62"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5349.avif" alt="Dubrovnik, Croatia 사진 62"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5353.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 63"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5353.avif" alt="Dubrovnik, Croatia 사진 63"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5359.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 64"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5359.avif" alt="Dubrovnik, Croatia 사진 64"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5371.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 65"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5371.avif" alt="Dubrovnik, Croatia 사진 65"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5372.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 66"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5372.avif" alt="Dubrovnik, Croatia 사진 66"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5386.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 67"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5386.avif" alt="Dubrovnik, Croatia 사진 67"></p>
 
-<p><img loading="lazy" decoding="async" width="1920" height="1440" src="/assets/att/2025-07-05-Dubrovnik/IMG_5399.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 68"></p>
+<p><img loading="lazy" decoding="async" width="1920" height="1440" src="/assets/att/2025-07-05-Dubrovnik/IMG_5399.avif" alt="Dubrovnik, Croatia 사진 68"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5400.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 69"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5400.avif" alt="Dubrovnik, Croatia 사진 69"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5401.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 70"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5401.avif" alt="Dubrovnik, Croatia 사진 70"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5429.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 71"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5429.avif" alt="Dubrovnik, Croatia 사진 71"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5430.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 72"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5430.avif" alt="Dubrovnik, Croatia 사진 72"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5432.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 73"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5432.avif" alt="Dubrovnik, Croatia 사진 73"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5433.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 74"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5433.avif" alt="Dubrovnik, Croatia 사진 74"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5434.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 75"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5434.avif" alt="Dubrovnik, Croatia 사진 75"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5439.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 76"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5439.avif" alt="Dubrovnik, Croatia 사진 76"></p>
 
-<p><img loading="lazy" decoding="async" width="1920" height="1440" src="/assets/att/2025-07-05-Dubrovnik/IMG_5442.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 77"></p>
+<p><img loading="lazy" decoding="async" width="1920" height="1440" src="/assets/att/2025-07-05-Dubrovnik/IMG_5442.avif" alt="Dubrovnik, Croatia 사진 77"></p>
 
-<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5443.avif" alt="Dubrovnik, Croatia (Sailing Trip) 사진 78"></p>
+<p><img loading="lazy" decoding="async" width="1440" height="1920" src="/assets/att/2025-07-05-Dubrovnik/IMG_5443.avif" alt="Dubrovnik, Croatia 사진 78"></p>
 
 
     </div>
@@ -1230,33 +1225,33 @@ document.addEventListener('DOMContentLoaded', function(event) {
 <div class="post-related">
       <div>Related Articles</div>
       <ul>
-        <li class="">
-          <a class="post-link" href="/en/Travel/Europe/Mallorca/" title="Mallorca, Spain">
-            Mallorca, Spain<!-- <span class="post-badges">
+<li class="">
+          <a class="post-link" href="/en/Travel/Europe/Salerno/" title="Salerno, Italy">
+            Salerno, Italy<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
 </a>
         </li>
 <li class="">
-          <a class="post-link" href="/en/Homes/Aachen/Aufenthaltserlaubnis/" title="Student Residence Permit in Germany">
-            Student Residence Permit in Germany<!-- <span class="post-badges">
+          <a class="post-link" href="/en/Travel/Europe/Sicily/" title="Sicily, Italy">
+            Sicily, Italy<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
 </a>
         </li>
 <li class="">
-          <a class="post-link" href="/en/Homes/Berlin/Student_Health_Insurace/" title="독일 학생 의료 보험">
-            독일 학생 의료 보험<!-- <span class="post-badges">
+          <a class="post-link" href="/en/Travel/Europe/Marbella-Tarifa-Cadiz/" title="Marbella-Tarifa-Cadiz, Spain">
+            Marbella-Tarifa-Cadiz, Spain<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
 </a>
         </li>
 <li class="">
-          <a class="post-link" href="/en/Travel/Europe/Sitges/" title="Sitges, Spain">
-            Sitges, Spain<!-- <span class="post-badges">
+          <a class="post-link" href="/en/Travel/Europe/Rotterdam/" title="Rotterdam, The Netherlands">
+            Rotterdam, The Netherlands<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->

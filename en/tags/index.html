@@ -29,7 +29,7 @@
   <script src="https://kit.fontawesome.com/e6721a0674.js" crossorigin="anonymous"></script>
   <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"> -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/typeface-noto-sans@0.0.72/index.min.css">
-<link rel="stylesheet" href="/assets/css/main.css?v=1795733585">
+<link rel="stylesheet" href="/assets/css/main.css?v=1795873524">
   <script src="/assets/js/main.js"></script>
   <script src="/assets/js/avif.js"></script><link type="application/atom+xml" rel="alternate" href="https://yxxxxxxxxnxx.github.io/en/feed.xml" title="yxxxxxxxxnxx">
 <!-- Google tag (gtag.js)
@@ -205,8 +205,8 @@ document.addEventListener('DOMContentLoaded', function(event) {
     }
 
     const imgEls = [];
-    // no-photo-swipe: 링크로 감싸지 않을 이미지 (예: 홈 show-window 배경, 홈 포스트 썸네일)
-    // width·height 속성(_plugins/image-attrs.rb가 넣는 실제 크기)이 있으면 그 크기로 연다: lazy 이미지는 아직 안 받았을 수 있다
+    // 링크 제외 이미지
+    // 실제 크기로 열기
     const els = galleryEl.querySelectorAll("img:not(.emoji):not(.no-photo-swipe)");
     els.forEach((el) => {
       if (el.src.trim() == "") {
@@ -442,15 +442,14 @@ document.addEventListener('DOMContentLoaded', function(event) {
     var no = popup.querySelector(".lang-popup-no");
     var remember = popup.querySelector(".lang-popup-remember input");
 
-    // 영어 페이지의 한국어 링크([data-lang-ko])를 누르면 이번 방문 동안 한국어에 머문다
+    // 한국어 링크 → 한국어 유지
     if (!isKo) {
       document.addEventListener("click", function (e) {
         if (e.target.closest && e.target.closest("[data-lang-ko]")) set("sessionStorage", STAY_KO, "1");
       });
     }
 
-    // 메뉴 링크는 줄 안(inline) 상자라 위아래 안쪽 여백이 .trigger 높이 밖으로 나온다.
-    // 팝업 위끝을 링크 아래 테두리에 맞추고, 그 아래 간격은 CSS margin-top이 준다.
+    // 팝업 위치
     function place() {
       var link = popup.parentNode.querySelector(".trigger > .page-link:last-child");
       if (!link || popup.hidden) return;
@@ -470,7 +469,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
       setTimeout(function () { popup.hidden = true; }, 200);
     }
 
-    // 체크했으면 고른 언어를 남기고, 안 했으면 지운다 (다음 방문에 다시 묻는다)
+    // 선택 기억
     function save(lang) {
       if (remember.checked) set("localStorage", PREF, lang);
       else remove("localStorage", PREF);
@@ -480,17 +479,17 @@ document.addEventListener('DOMContentLoaded', function(event) {
       save("en");
       remove("sessionStorage", STAY_KO);
       set("sessionStorage", DISMISSED, "1");
-      if (!isKo) close(); // 한국어 페이지에서는 링크가 영어 페이지로 옮긴다
+      if (!isKo) close();
     });
     no.addEventListener("click", function () {
       save("ko");
       set("sessionStorage", DISMISSED, "1");
-      if (isKo) close(); // 영어 페이지에서는 링크가 한국어 페이지로 옮긴다
+      if (isKo) close();
     });
-    // 닫기: 기억은 그대로 두고 닫기만 한다
+    // 닫기
     popup.querySelector(".lang-popup-close").addEventListener("click", close);
 
-    // 푸터 "Language setting": 지금 기억을 체크박스에 보여 주고 띄운다. 헤더가 스크롤로 숨어 있으면 꺼낸다.
+    // 푸터 Language setting
     window.openLangPopup = function () {
       remember.checked = !!get("localStorage", PREF);
       var root = document.documentElement;
@@ -498,7 +497,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
       open();
     };
 
-    // 저절로 띄우기·자동 이동은 한국어 페이지에서만
+    // 자동 표시·이동 (한국어 페이지)
     if (!isKo || get("sessionStorage", STAY_KO)) return;
     var pref = get("localStorage", PREF);
     if (pref === "en") { location.replace(yes.href + location.search + location.hash); return; }
@@ -525,7 +524,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
           set("sessionStorage", COUNTRY, country);
           showFor(country);
         })
-        .catch(function () {}); // 조회 실패 시 띄우지 않는다
+        .catch(function () {});
     }
   })();
 </script>
@@ -542,7 +541,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
     function storeScrollData() {
       var y = getScrollPos().y;documentElement.setAttribute("data-header-transparent", "");var scrollStatus = "";
 
-      // 배너 화면 채우기 페이지는 문서가 BLEED만큼 내려간 위치가 맨 위다 (banner.html)
+      // 배너 페이지 맨 위 위치
       var topY = parseFloat(getComputedStyle(documentElement).getPropertyValue("--banner-bleed")) || 0;
 
       if (y <= topY + 1) {
@@ -567,7 +566,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
 
   function setHeaderOffset() {
     var headerHeight = document.querySelector('header.site-header').offsetHeight;
-    // 스크롤 중 감춘 상태(display: none)에서는 높이가 0이므로 건너뛴다
+    // 숨김 상태 건너뛰기
     if (headerHeight > 0) document.documentElement.style.setProperty('--header-height', headerHeight + 'px');
   }
   document.addEventListener('DOMContentLoaded', setHeaderOffset);
@@ -853,7 +852,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
 --><div id="click-to-top" class="click-to-top">
   <i class="fa-solid fa-chevron-up"></i>
 </div>
-<script type="module" src="/assets/js/liquid-glass-buttons.js?v=1795733585"></script>
+<script type="module" src="/assets/js/liquid-glass-buttons.js?v=1795873524"></script>
 <script>
   (function () {
     const clickToTop = document.getElementById('click-to-top');
@@ -920,7 +919,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
         return;
       }
 
-      // 배너 화면 채우기 페이지의 맨 위는 BLEED 위치 (banner.html)
+      // 배너 페이지 맨 위 위치
       const pageTop = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--banner-bleed')) || 0;
       if (typeof smoothScrollTo === 'function') {
         smoothScrollTo(pageTop);
@@ -975,8 +974,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -992,8 +990,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1009,8 +1006,23 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
+</li>
+        
+      
+    
+    <h2 id="Algarve" class="segment-name">Algarve</h2>
+      
+      
+        <li class="">
+<span class="post-meta">2025-03-05</span>
+<span>
+  <a class="post-link" href="/en/Travel/Europe/Lagos-Sagres-Carvoeiro/">
+    Lagos-Sagres-Carvoeiro, Portugal<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a><span class="post-series"><span class="post-series-text">Algarve + Andalucía</span></span></span>
 </li>
         
       
@@ -1022,12 +1034,43 @@ document.addEventListener('DOMContentLoaded', function(event) {
 <span class="post-meta">2026-06-27</span>
 <span>
   <a class="post-link" href="/en/Travel/Europe/Salerno/">
-    Salerno, Italy (Sailing Trip)<!-- <span class="post-badges">
+    Salerno, Italy<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a><span class="post-series"><span class="post-series-text">Sailing Trip</span></span></span>
+</li>
+        
+      
+    
+    <h2 id="Andalucia" class="segment-name">Andalucia</h2>
+      
+      
+        <li class="">
+<span class="post-meta">2025-03-18</span>
+<span>
+  <a class="post-link" href="/en/Travel/Europe/Seville-Malaga/">
+    Seville-Malaga, Spain<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a><span class="post-series"><span class="post-series-text">Algarve + Andalucía</span></span></span>
+</li>
+        
+      
+    
+    <h2 id="Andalucía" class="segment-name">Andalucía</h2>
+      
+      
+        <li class="">
+<span class="post-meta">2025-03-18</span>
+<span>
+  <a class="post-link" href="/en/Travel/Europe/Seville-Malaga/">
+    Seville-Malaga, Spain<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a><span class="post-series"><span class="post-series-text">Algarve + Andalucía</span></span></span>
 </li>
         
       
@@ -1043,8 +1086,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1060,8 +1102,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1077,8 +1118,23 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
+</li>
+        
+      
+    
+    <h2 id="Belize" class="segment-name">Belize</h2>
+      
+      
+        <li class="">
+<span class="post-meta">2024-01-10</span>
+<span>
+  <a class="post-link" href="/en/Travel/North_America/Cayo-San_Pedro/">
+    Cayo-San Pedro, Belize<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a><span class="post-series"><span class="post-series-text">USA + Guatemala + Belize</span></span></span>
 </li>
         
       
@@ -1094,8 +1150,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1107,8 +1162,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1120,8 +1174,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1133,8 +1186,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1146,8 +1198,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1159,8 +1210,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1172,8 +1222,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1185,8 +1234,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1198,8 +1246,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1211,8 +1258,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1228,8 +1274,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1245,8 +1290,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1262,8 +1306,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1279,8 +1322,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1296,8 +1338,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1313,8 +1354,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a><span class="post-series"><span class="post-series-text">Algarve + Andalucía</span></span></span>
 </li>
         
       
@@ -1330,8 +1370,23 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
+</li>
+        
+      
+    
+    <h2 id="Cayo" class="segment-name">Cayo</h2>
+      
+      
+        <li class="">
+<span class="post-meta">2024-01-10</span>
+<span>
+  <a class="post-link" href="/en/Travel/North_America/Cayo-San_Pedro/">
+    Cayo-San Pedro, Belize<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a><span class="post-series"><span class="post-series-text">USA + Guatemala + Belize</span></span></span>
 </li>
         
       
@@ -1347,8 +1402,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1364,8 +1418,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1377,8 +1430,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1390,8 +1442,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1407,8 +1458,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1424,8 +1474,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1437,12 +1486,11 @@ document.addEventListener('DOMContentLoaded', function(event) {
 <span class="post-meta">2025-07-05</span>
 <span>
   <a class="post-link" href="/en/Travel/Europe/Dubrovnik/">
-    Dubrovnik, Croatia (Sailing Trip)<!-- <span class="post-badges">
+    Dubrovnik, Croatia<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a><span class="post-series"><span class="post-series-text">Sailing Trip</span></span></span>
 </li>
         
       
@@ -1458,8 +1506,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1475,8 +1522,23 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
+</li>
+        
+      
+    
+    <h2 id="Dallas" class="segment-name">Dallas</h2>
+      
+      
+        <li class="">
+<span class="post-meta">2024-01-01</span>
+<span>
+  <a class="post-link" href="/en/Travel/North_America/Dallas-Forth_Worth/">
+    Dallas-Fort Worth, USA<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a><span class="post-series"><span class="post-series-text">USA + Guatemala + Belize</span></span></span>
 </li>
         
       
@@ -1492,8 +1554,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1505,8 +1566,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1518,8 +1578,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1531,8 +1590,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1544,12 +1602,11 @@ document.addEventListener('DOMContentLoaded', function(event) {
 <span class="post-meta">2025-07-05</span>
 <span>
   <a class="post-link" href="/en/Travel/Europe/Dubrovnik/">
-    Dubrovnik, Croatia (Sailing Trip)<!-- <span class="post-badges">
+    Dubrovnik, Croatia<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a><span class="post-series"><span class="post-series-text">Sailing Trip</span></span></span>
 </li>
         
       
@@ -1565,8 +1622,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1578,8 +1634,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1591,8 +1646,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1604,8 +1658,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1617,8 +1670,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1630,8 +1682,39 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a><span class="post-series"><span class="post-series-text">Algarve + Andalucía</span></span></span>
+</li>
+        
+      
+    
+    <h2 id="Flores" class="segment-name">Flores</h2>
+      
+      
+        <li class="">
+<span class="post-meta">2024-01-03</span>
+<span>
+  <a class="post-link" href="/en/Travel/North_America/Flores-Tikal/">
+    Flores-Tikal, Guatemala<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a><span class="post-series"><span class="post-series-text">USA + Guatemala + Belize</span></span></span>
+</li>
+        
+      
+    
+    <h2 id="FortWorth" class="segment-name">FortWorth</h2>
+      
+      
+        <li class="">
+<span class="post-meta">2024-01-01</span>
+<span>
+  <a class="post-link" href="/en/Travel/North_America/Dallas-Forth_Worth/">
+    Dallas-Fort Worth, USA<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a><span class="post-series"><span class="post-series-text">USA + Guatemala + Belize</span></span></span>
 </li>
         
       
@@ -1647,8 +1730,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1660,8 +1742,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1673,8 +1754,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1686,8 +1766,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1699,8 +1778,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1712,8 +1790,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1725,8 +1802,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1738,8 +1814,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1751,8 +1826,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1764,8 +1838,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1777,8 +1850,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1790,8 +1862,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1807,8 +1878,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1824,8 +1894,23 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
+</li>
+        
+      
+    
+    <h2 id="Guatemala" class="segment-name">Guatemala</h2>
+      
+      
+        <li class="">
+<span class="post-meta">2024-01-03</span>
+<span>
+  <a class="post-link" href="/en/Travel/North_America/Flores-Tikal/">
+    Flores-Tikal, Guatemala<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a><span class="post-series"><span class="post-series-text">USA + Guatemala + Belize</span></span></span>
 </li>
         
       
@@ -1841,8 +1926,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1858,8 +1942,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1875,8 +1958,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1892,8 +1974,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1909,8 +1990,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1926,8 +2006,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1939,12 +2018,11 @@ document.addEventListener('DOMContentLoaded', function(event) {
 <span class="post-meta">2025-07-05</span>
 <span>
   <a class="post-link" href="/en/Travel/Europe/Dubrovnik/">
-    Dubrovnik, Croatia (Sailing Trip)<!-- <span class="post-badges">
+    Dubrovnik, Croatia<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a><span class="post-series"><span class="post-series-text">Sailing Trip</span></span></span>
 </li>
         
       
@@ -1960,8 +2038,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1977,8 +2054,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -1990,12 +2066,23 @@ document.addEventListener('DOMContentLoaded', function(event) {
 <span class="post-meta">2026-06-27</span>
 <span>
   <a class="post-link" href="/en/Travel/Europe/Salerno/">
-    Salerno, Italy (Sailing Trip)<!-- <span class="post-badges">
+    Salerno, Italy<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a><span class="post-series"><span class="post-series-text">Sailing Trip</span></span></span>
+</li>
+        
+      
+        <li class="">
+<span class="post-meta">2024-06-29</span>
+<span>
+  <a class="post-link" href="/en/Travel/Europe/Rome/">
+    Rome, Italy<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a></span>
 </li>
         
       
@@ -2003,12 +2090,11 @@ document.addEventListener('DOMContentLoaded', function(event) {
 <span class="post-meta">2024-06-21</span>
 <span>
   <a class="post-link" href="/en/Travel/Europe/Sicily/">
-    Sicily, Italy (Sailing Trip)<!-- <span class="post-badges">
+    Sicily, Italy<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a><span class="post-series"><span class="post-series-text">Sailing Trip</span></span></span>
 </li>
         
       
@@ -2020,12 +2106,23 @@ document.addEventListener('DOMContentLoaded', function(event) {
 <span class="post-meta">2026-06-27</span>
 <span>
   <a class="post-link" href="/en/Travel/Europe/Salerno/">
-    Salerno, Italy (Sailing Trip)<!-- <span class="post-badges">
+    Salerno, Italy<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a><span class="post-series"><span class="post-series-text">Sailing Trip</span></span></span>
+</li>
+        
+      
+        <li class="">
+<span class="post-meta">2024-06-29</span>
+<span>
+  <a class="post-link" href="/en/Travel/Europe/Rome/">
+    Rome, Italy<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a></span>
 </li>
         
       
@@ -2033,12 +2130,11 @@ document.addEventListener('DOMContentLoaded', function(event) {
 <span class="post-meta">2024-06-21</span>
 <span>
   <a class="post-link" href="/en/Travel/Europe/Sicily/">
-    Sicily, Italy (Sailing Trip)<!-- <span class="post-badges">
+    Sicily, Italy<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a><span class="post-series"><span class="post-series-text">Sailing Trip</span></span></span>
 </li>
         
       
@@ -2054,8 +2150,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2071,8 +2166,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2088,8 +2182,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2105,8 +2198,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2122,8 +2214,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a><span class="post-series"><span class="post-series-text">Algarve + Andalucía</span></span></span>
 </li>
         
       
@@ -2139,8 +2230,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2156,8 +2246,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2173,8 +2262,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a><span class="post-series"><span class="post-series-text">Algarve + Andalucía</span></span></span>
 </li>
         
       
@@ -2190,8 +2278,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2207,8 +2294,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2224,8 +2310,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2241,8 +2326,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2258,8 +2342,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2275,8 +2358,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a><span class="post-series"><span class="post-series-text">Algarve + Andalucía</span></span></span>
 </li>
         
       
@@ -2292,8 +2374,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2305,8 +2386,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2322,8 +2402,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2339,8 +2418,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2356,8 +2434,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2373,8 +2450,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2390,8 +2466,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2407,8 +2482,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2420,8 +2494,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2437,8 +2510,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2450,8 +2522,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2467,8 +2538,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a><span class="post-series"><span class="post-series-text">Algarve + Andalucía</span></span></span>
 </li>
         
       
@@ -2480,12 +2550,11 @@ document.addEventListener('DOMContentLoaded', function(event) {
 <span class="post-meta">2026-06-27</span>
 <span>
   <a class="post-link" href="/en/Travel/Europe/Salerno/">
-    Salerno, Italy (Sailing Trip)<!-- <span class="post-badges">
+    Salerno, Italy<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a><span class="post-series"><span class="post-series-text">Sailing Trip</span></span></span>
 </li>
         
       
@@ -2501,8 +2570,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2518,8 +2586,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2535,8 +2602,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2552,8 +2618,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2569,8 +2634,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2586,8 +2650,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2603,8 +2666,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2620,8 +2682,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2633,8 +2694,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2646,8 +2706,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2663,8 +2722,39 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
+</li>
+        
+      
+    
+    <h2 id="Roma" class="segment-name">Roma</h2>
+      
+      
+        <li class="">
+<span class="post-meta">2024-06-29</span>
+<span>
+  <a class="post-link" href="/en/Travel/Europe/Rome/">
+    Rome, Italy<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a></span>
+</li>
+        
+      
+    
+    <h2 id="Rome" class="segment-name">Rome</h2>
+      
+      
+        <li class="">
+<span class="post-meta">2024-06-29</span>
+<span>
+  <a class="post-link" href="/en/Travel/Europe/Rome/">
+    Rome, Italy<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a></span>
 </li>
         
       
@@ -2680,8 +2770,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2697,8 +2786,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2714,8 +2802,47 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a><span class="post-series"><span class="post-series-text">Algarve + Andalucía</span></span></span>
+</li>
+        
+      
+    
+    <h2 id="Sailing" class="segment-name">Sailing</h2>
+      
+      
+        <li class="">
+<span class="post-meta">2026-06-27</span>
+<span>
+  <a class="post-link" href="/en/Travel/Europe/Salerno/">
+    Salerno, Italy<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a><span class="post-series"><span class="post-series-text">Sailing Trip</span></span></span>
+</li>
+        
+      
+        <li class="">
+<span class="post-meta">2025-07-05</span>
+<span>
+  <a class="post-link" href="/en/Travel/Europe/Dubrovnik/">
+    Dubrovnik, Croatia<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a><span class="post-series"><span class="post-series-text">Sailing Trip</span></span></span>
+</li>
+        
+      
+        <li class="">
+<span class="post-meta">2024-06-21</span>
+<span>
+  <a class="post-link" href="/en/Travel/Europe/Sicily/">
+    Sicily, Italy<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a><span class="post-series"><span class="post-series-text">Sailing Trip</span></span></span>
 </li>
         
       
@@ -2727,12 +2854,27 @@ document.addEventListener('DOMContentLoaded', function(event) {
 <span class="post-meta">2026-06-27</span>
 <span>
   <a class="post-link" href="/en/Travel/Europe/Salerno/">
-    Salerno, Italy (Sailing Trip)<!-- <span class="post-badges">
+    Salerno, Italy<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a><span class="post-series"><span class="post-series-text">Sailing Trip</span></span></span>
+</li>
+        
+      
+    
+    <h2 id="SanPedro" class="segment-name">SanPedro</h2>
+      
+      
+        <li class="">
+<span class="post-meta">2024-01-10</span>
+<span>
+  <a class="post-link" href="/en/Travel/North_America/Cayo-San_Pedro/">
+    Cayo-San Pedro, Belize<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a><span class="post-series"><span class="post-series-text">USA + Guatemala + Belize</span></span></span>
 </li>
         
       
@@ -2748,8 +2890,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2765,8 +2906,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2782,8 +2922,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2795,8 +2934,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2812,8 +2950,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2829,8 +2966,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a><span class="post-series"><span class="post-series-text">Algarve + Andalucía</span></span></span>
 </li>
         
       
@@ -2846,8 +2982,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a><span class="post-series"><span class="post-series-text">Algarve + Andalucía</span></span></span>
 </li>
         
       
@@ -2859,12 +2994,11 @@ document.addEventListener('DOMContentLoaded', function(event) {
 <span class="post-meta">2024-06-21</span>
 <span>
   <a class="post-link" href="/en/Travel/Europe/Sicily/">
-    Sicily, Italy (Sailing Trip)<!-- <span class="post-badges">
+    Sicily, Italy<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a><span class="post-series"><span class="post-series-text">Sailing Trip</span></span></span>
 </li>
         
       
@@ -2876,12 +3010,11 @@ document.addEventListener('DOMContentLoaded', function(event) {
 <span class="post-meta">2024-06-21</span>
 <span>
   <a class="post-link" href="/en/Travel/Europe/Sicily/">
-    Sicily, Italy (Sailing Trip)<!-- <span class="post-badges">
+    Sicily, Italy<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a><span class="post-series"><span class="post-series-text">Sailing Trip</span></span></span>
 </li>
         
       
@@ -2897,8 +3030,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2914,8 +3046,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2931,8 +3062,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2948,8 +3078,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2961,8 +3090,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2974,8 +3102,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -2987,8 +3114,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3000,8 +3126,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3013,8 +3138,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a><span class="post-series"><span class="post-series-text">Algarve + Andalucía</span></span></span>
 </li>
         
       
@@ -3030,8 +3154,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3047,8 +3170,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3064,8 +3186,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3081,8 +3202,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3098,8 +3218,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3111,8 +3230,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3128,8 +3246,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3145,8 +3262,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3162,8 +3278,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3175,8 +3290,39 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
+</li>
+        
+      
+    
+    <h2 id="Tikal" class="segment-name">Tikal</h2>
+      
+      
+        <li class="">
+<span class="post-meta">2024-01-03</span>
+<span>
+  <a class="post-link" href="/en/Travel/North_America/Flores-Tikal/">
+    Flores-Tikal, Guatemala<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a><span class="post-series"><span class="post-series-text">USA + Guatemala + Belize</span></span></span>
+</li>
+        
+      
+    
+    <h2 id="USA" class="segment-name">USA</h2>
+      
+      
+        <li class="">
+<span class="post-meta">2024-01-01</span>
+<span>
+  <a class="post-link" href="/en/Travel/North_America/Dallas-Forth_Worth/">
+    Dallas-Fort Worth, USA<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a><span class="post-series"><span class="post-series-text">USA + Guatemala + Belize</span></span></span>
 </li>
         
       
@@ -3192,8 +3338,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3209,8 +3354,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3226,8 +3370,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3243,8 +3386,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3260,8 +3402,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3277,8 +3418,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3294,8 +3434,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3311,8 +3450,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3328,8 +3466,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3345,8 +3482,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3362,8 +3498,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3379,8 +3514,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3396,8 +3530,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3413,8 +3546,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3430,8 +3562,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3447,8 +3578,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3464,8 +3594,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3477,8 +3606,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3494,8 +3622,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3511,8 +3638,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3528,8 +3654,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3545,8 +3670,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3558,8 +3682,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3575,8 +3698,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3592,8 +3714,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3609,8 +3730,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3626,8 +3746,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3643,8 +3762,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3660,8 +3778,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3677,8 +3794,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3694,8 +3810,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3711,8 +3826,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
-</a>
-</span>
+</a></span>
 </li>
         
       
@@ -3747,7 +3861,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   <ul>
     <li>
       <a href="/en/index.html">
-        All<span>44</span>
+        All<span>48</span>
       </a>
       <div class="wavy-line"></div>
     </li>
@@ -3775,8 +3889,29 @@ document.addEventListener('DOMContentLoaded', function(event) {
       </li>
     
       <li>
+        <a href="/en/tags/#h-Algarve">
+          Algarve <span>1</span>
+        </a>
+        <div class="wavy-line"></div>
+      </li>
+    
+      <li>
         <a href="/en/tags/#h-Amalfi">
           Amalfi <span>1</span>
+        </a>
+        <div class="wavy-line"></div>
+      </li>
+    
+      <li>
+        <a href="/en/tags/#h-Andalucia">
+          Andalucia <span>1</span>
+        </a>
+        <div class="wavy-line"></div>
+      </li>
+    
+      <li>
+        <a href="/en/tags/#h-Andaluc%C3%ADa">
+          Andalucía <span>1</span>
         </a>
         <div class="wavy-line"></div>
       </li>
@@ -3798,6 +3933,13 @@ document.addEventListener('DOMContentLoaded', function(event) {
       <li>
         <a href="/en/tags/#h-B&amp;W">
           B&amp;W <span>1</span>
+        </a>
+        <div class="wavy-line"></div>
+      </li>
+    
+      <li>
+        <a href="/en/tags/#h-Belize">
+          Belize <span>1</span>
         </a>
         <div class="wavy-line"></div>
       </li>
@@ -3859,6 +4001,13 @@ document.addEventListener('DOMContentLoaded', function(event) {
       </li>
     
       <li>
+        <a href="/en/tags/#h-Cayo">
+          Cayo <span>1</span>
+        </a>
+        <div class="wavy-line"></div>
+      </li>
+    
+      <li>
         <a href="/en/tags/#h-Choi">
           Choi <span>1</span>
         </a>
@@ -3908,6 +4057,13 @@ document.addEventListener('DOMContentLoaded', function(event) {
       </li>
     
       <li>
+        <a href="/en/tags/#h-Dallas">
+          Dallas <span>1</span>
+        </a>
+        <div class="wavy-line"></div>
+      </li>
+    
+      <li>
         <a href="/en/tags/#h-Deutschland">
           Deutschland <span>4</span>
         </a>
@@ -3929,6 +4085,20 @@ document.addEventListener('DOMContentLoaded', function(event) {
       </li>
     
       <li>
+        <a href="/en/tags/#h-Flores">
+          Flores <span>1</span>
+        </a>
+        <div class="wavy-line"></div>
+      </li>
+    
+      <li>
+        <a href="/en/tags/#h-FortWorth">
+          FortWorth <span>1</span>
+        </a>
+        <div class="wavy-line"></div>
+      </li>
+    
+      <li>
         <a href="/en/tags/#h-Germany">
           Germany <span>12</span>
         </a>
@@ -3945,6 +4115,13 @@ document.addEventListener('DOMContentLoaded', function(event) {
       <li>
         <a href="/en/tags/#h-GranCanaria">
           GranCanaria <span>1</span>
+        </a>
+        <div class="wavy-line"></div>
+      </li>
+    
+      <li>
+        <a href="/en/tags/#h-Guatemala">
+          Guatemala <span>1</span>
         </a>
         <div class="wavy-line"></div>
       </li>
@@ -4014,14 +4191,14 @@ document.addEventListener('DOMContentLoaded', function(event) {
     
       <li>
         <a href="/en/tags/#h-Italia">
-          Italia <span>2</span>
+          Italia <span>3</span>
         </a>
         <div class="wavy-line"></div>
       </li>
     
       <li>
         <a href="/en/tags/#h-Italy">
-          Italy <span>2</span>
+          Italy <span>3</span>
         </a>
         <div class="wavy-line"></div>
       </li>
@@ -4258,6 +4435,20 @@ document.addEventListener('DOMContentLoaded', function(event) {
       </li>
     
       <li>
+        <a href="/en/tags/#h-Roma">
+          Roma <span>1</span>
+        </a>
+        <div class="wavy-line"></div>
+      </li>
+    
+      <li>
+        <a href="/en/tags/#h-Rome">
+          Rome <span>1</span>
+        </a>
+        <div class="wavy-line"></div>
+      </li>
+    
+      <li>
         <a href="/en/tags/#h-Rossmann">
           Rossmann <span>1</span>
         </a>
@@ -4279,8 +4470,22 @@ document.addEventListener('DOMContentLoaded', function(event) {
       </li>
     
       <li>
+        <a href="/en/tags/#h-Sailing">
+          Sailing <span>3</span>
+        </a>
+        <div class="wavy-line"></div>
+      </li>
+    
+      <li>
         <a href="/en/tags/#h-Salerno">
           Salerno <span>1</span>
+        </a>
+        <div class="wavy-line"></div>
+      </li>
+    
+      <li>
+        <a href="/en/tags/#h-SanPedro">
+          SanPedro <span>1</span>
         </a>
         <div class="wavy-line"></div>
       </li>
@@ -4421,6 +4626,20 @@ document.addEventListener('DOMContentLoaded', function(event) {
       <li>
         <a href="/en/tags/#h-TheNetherlands">
           TheNetherlands <span>2</span>
+        </a>
+        <div class="wavy-line"></div>
+      </li>
+    
+      <li>
+        <a href="/en/tags/#h-Tikal">
+          Tikal <span>1</span>
+        </a>
+        <div class="wavy-line"></div>
+      </li>
+    
+      <li>
+        <a href="/en/tags/#h-USA">
+          USA <span>1</span>
         </a>
         <div class="wavy-line"></div>
       </li>

@@ -33,7 +33,7 @@
   <script src="https://kit.fontawesome.com/e6721a0674.js" crossorigin="anonymous"></script>
   <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"> -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/typeface-noto-sans@0.0.72/index.min.css">
-<link rel="stylesheet" href="/assets/css/main.css?v=1795733585">
+<link rel="stylesheet" href="/assets/css/main.css?v=1795873524">
   <script src="/assets/js/main.js"></script>
   <script src="/assets/js/avif.js"></script><link type="application/atom+xml" rel="alternate" href="https://yxxxxxxxxnxx.github.io/feed.xml" title="yxxxxxxxxnxx">
 <!-- Google tag (gtag.js)
@@ -209,8 +209,8 @@ document.addEventListener('DOMContentLoaded', function(event) {
     }
 
     const imgEls = [];
-    // no-photo-swipe: 링크로 감싸지 않을 이미지 (예: 홈 show-window 배경, 홈 포스트 썸네일)
-    // width·height 속성(_plugins/image-attrs.rb가 넣는 실제 크기)이 있으면 그 크기로 연다: lazy 이미지는 아직 안 받았을 수 있다
+    // 링크 제외 이미지
+    // 실제 크기로 열기
     const els = galleryEl.querySelectorAll("img:not(.emoji):not(.no-photo-swipe)");
     els.forEach((el) => {
       if (el.src.trim() == "") {
@@ -447,15 +447,14 @@ document.addEventListener('DOMContentLoaded', function(event) {
     var no = popup.querySelector(".lang-popup-no");
     var remember = popup.querySelector(".lang-popup-remember input");
 
-    // 영어 페이지의 한국어 링크([data-lang-ko])를 누르면 이번 방문 동안 한국어에 머문다
+    // 한국어 링크 → 한국어 유지
     if (!isKo) {
       document.addEventListener("click", function (e) {
         if (e.target.closest && e.target.closest("[data-lang-ko]")) set("sessionStorage", STAY_KO, "1");
       });
     }
 
-    // 메뉴 링크는 줄 안(inline) 상자라 위아래 안쪽 여백이 .trigger 높이 밖으로 나온다.
-    // 팝업 위끝을 링크 아래 테두리에 맞추고, 그 아래 간격은 CSS margin-top이 준다.
+    // 팝업 위치
     function place() {
       var link = popup.parentNode.querySelector(".trigger > .page-link:last-child");
       if (!link || popup.hidden) return;
@@ -475,7 +474,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
       setTimeout(function () { popup.hidden = true; }, 200);
     }
 
-    // 체크했으면 고른 언어를 남기고, 안 했으면 지운다 (다음 방문에 다시 묻는다)
+    // 선택 기억
     function save(lang) {
       if (remember.checked) set("localStorage", PREF, lang);
       else remove("localStorage", PREF);
@@ -485,17 +484,17 @@ document.addEventListener('DOMContentLoaded', function(event) {
       save("en");
       remove("sessionStorage", STAY_KO);
       set("sessionStorage", DISMISSED, "1");
-      if (!isKo) close(); // 한국어 페이지에서는 링크가 영어 페이지로 옮긴다
+      if (!isKo) close();
     });
     no.addEventListener("click", function () {
       save("ko");
       set("sessionStorage", DISMISSED, "1");
-      if (isKo) close(); // 영어 페이지에서는 링크가 한국어 페이지로 옮긴다
+      if (isKo) close();
     });
-    // 닫기: 기억은 그대로 두고 닫기만 한다
+    // 닫기
     popup.querySelector(".lang-popup-close").addEventListener("click", close);
 
-    // 푸터 "Language setting": 지금 기억을 체크박스에 보여 주고 띄운다. 헤더가 스크롤로 숨어 있으면 꺼낸다.
+    // 푸터 Language setting
     window.openLangPopup = function () {
       remember.checked = !!get("localStorage", PREF);
       var root = document.documentElement;
@@ -503,7 +502,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
       open();
     };
 
-    // 저절로 띄우기·자동 이동은 한국어 페이지에서만
+    // 자동 표시·이동 (한국어 페이지)
     if (!isKo || get("sessionStorage", STAY_KO)) return;
     var pref = get("localStorage", PREF);
     if (pref === "en") { location.replace(yes.href + location.search + location.hash); return; }
@@ -530,7 +529,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
           set("sessionStorage", COUNTRY, country);
           showFor(country);
         })
-        .catch(function () {}); // 조회 실패 시 띄우지 않는다
+        .catch(function () {});
     }
   })();
 </script>
@@ -547,7 +546,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
     function storeScrollData() {
       var y = getScrollPos().y;documentElement.setAttribute("data-header-transparent", "");var scrollStatus = "";
 
-      // 배너 화면 채우기 페이지는 문서가 BLEED만큼 내려간 위치가 맨 위다 (banner.html)
+      // 배너 페이지 맨 위 위치
       var topY = parseFloat(getComputedStyle(documentElement).getPropertyValue("--banner-bleed")) || 0;
 
       if (y <= topY + 1) {
@@ -572,7 +571,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
 
   function setHeaderOffset() {
     var headerHeight = document.querySelector('header.site-header').offsetHeight;
-    // 스크롤 중 감춘 상태(display: none)에서는 높이가 0이므로 건너뛴다
+    // 숨김 상태 건너뛰기
     if (headerHeight > 0) document.documentElement.style.setProperty('--header-height', headerHeight + 'px');
   }
   document.addEventListener('DOMContentLoaded', setHeaderOffset);
@@ -711,7 +710,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
     html[data-scroll-status="top"] .page-banner {
       height: 100vh;
     }
-    /* 화면 위아래로 BLEED만큼 더 크게: iOS Safari 상태바·주소창 뒤까지 배너가 비친다 (아래 스크립트) */
+    /* 배너 BLEED */
     html[data-banner-bleed][data-scroll-status="top"] .page-banner {
       height: calc(100vh + var(--banner-bleed) * 2);
     }
@@ -733,9 +732,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
   </section>
 
   <script>
-    // 배너 화면 채우기 (default.html의 data-banner-bleed, 홈 show-window와 같은 방식):
-    // iOS Safari는 문서가 맨 위(스크롤 0)이면 상태바 뒤에 비출 내용이 없어 단색 띠를 그린다. 배너를 위로 BLEED만큼
-    // 더 그려 두고 문서를 그만큼 내린 채 시작하며, 그 위로는 올라가지 않는다. 헤더 높이·'top' 판정도 이 위치 기준이다.
+    // 배너 화면 채우기 (BLEED)
     (function () {
       var root = document.documentElement;
       if (!root.hasAttribute("data-banner-bleed")) return;
@@ -744,16 +741,14 @@ document.addEventListener('DOMContentLoaded', function(event) {
 
       if (!location.hash && window.scrollY < bleed) window.scrollTo(0, bleed);
 
-      // BLEED 위로 넘어간 오버스크롤을 매 scroll 이벤트마다 scrollTo로 즉시 되돌리면,
-      // 사용자의 연속 입력(관성·트랙패드·고무줄 스크롤)과 매 프레임 충돌해 화면이 덜덜 떨린다.
-      // 대신 스크롤이 '멈춘 뒤' 한 번만 제자리로 되돌려, 제스처 중에는 자유롭게 움직이게 한다.
-      var correcting = false;   // 우리가 되돌리는 중에 생기는 scroll 이벤트는 무시
+      // 오버스크롤 복원
+      var correcting = false;
       var settleTimer = null;
       window.addEventListener("scroll", function () {
         if (correcting) return;
-        if (window.scrollY >= bleed - 1) return;       // 잠금 위치 이하면 보정 불필요
+        if (window.scrollY >= bleed - 1) return;
         if (settleTimer) clearTimeout(settleTimer);
-        settleTimer = setTimeout(function () {         // 더 이상 스크롤 이벤트가 없으면 = 멈춤
+        settleTimer = setTimeout(function () {
           settleTimer = null;
           if (window.scrollY >= bleed - 1) return;
           correcting = true;
@@ -916,7 +911,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
 --><div id="click-to-top" class="click-to-top">
   <i class="fa-solid fa-chevron-up"></i>
 </div>
-<script type="module" src="/assets/js/liquid-glass-buttons.js?v=1795733585"></script>
+<script type="module" src="/assets/js/liquid-glass-buttons.js?v=1795873524"></script>
 <script>
   (function () {
     const clickToTop = document.getElementById('click-to-top');
@@ -983,7 +978,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
         return;
       }
 
-      // 배너 화면 채우기 페이지의 맨 위는 BLEED 위치 (banner.html)
+      // 배너 페이지 맨 위 위치
       const pageTop = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--banner-bleed')) || 0;
       if (typeof smoothScrollTo === 'function') {
         smoothScrollTo(pageTop);
@@ -1088,33 +1083,33 @@ document.addEventListener('DOMContentLoaded', function(event) {
 <div class="post-related">
       <div>Related Articles</div>
       <ul>
-        <li class="">
-          <a class="post-link" href="/Travel/Europe/Prague/" title="Prague, Czech Republic">
-            Prague, Czech Republic<!-- <span class="post-badges">
+<li class="">
+          <a class="post-link" href="/Homes/Berlin/Christmas_markets_2025/" title="2025년의 베를린 크리스마스 마켓">
+            2025년의 베를린 크리스마스 마켓<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
 </a>
         </li>
 <li class="">
-          <a class="post-link" href="/Travel/Europe/Weert/" title="Weert, The Netherlands">
-            Weert, The Netherlands<!-- <span class="post-badges">
+          <a class="post-link" href="/Homes/Berlin/Weihnachtsgans/" title="크리스마스거위">
+            크리스마스거위<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
 </a>
         </li>
 <li class="">
-          <a class="post-link" href="/Travel/Europe/Warsaw/" title="Warsaw, Poland">
-            Warsaw, Poland<!-- <span class="post-badges">
+          <a class="post-link" href="/Homes/Berlin/Carrot_cake/" title="당근 케이크">
+            당근 케이크<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
 </a>
         </li>
 <li class="">
-          <a class="post-link" href="/Homes/Berlin/Markthalle_Neun/" title="Markthalle Neun">
-            Markthalle Neun<!-- <span class="post-badges">
+          <a class="post-link" href="/Homes/Berlin/Manghyang/" title="망향비빔국수">
+            망향비빔국수<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->

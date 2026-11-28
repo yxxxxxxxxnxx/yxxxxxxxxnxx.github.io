@@ -29,7 +29,7 @@
   <script src="https://kit.fontawesome.com/e6721a0674.js" crossorigin="anonymous"></script>
   <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"> -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/typeface-noto-sans@0.0.72/index.min.css">
-<link rel="stylesheet" href="/assets/css/main.css?v=1795733585">
+<link rel="stylesheet" href="/assets/css/main.css?v=1795873524">
   <script src="/assets/js/main.js"></script>
   <script src="/assets/js/avif.js"></script><link type="application/atom+xml" rel="alternate" href="https://yxxxxxxxxnxx.github.io/feed.xml" title="yxxxxxxxxnxx">
 <!-- Google tag (gtag.js)
@@ -205,8 +205,8 @@ document.addEventListener('DOMContentLoaded', function(event) {
     }
 
     const imgEls = [];
-    // no-photo-swipe: 링크로 감싸지 않을 이미지 (예: 홈 show-window 배경, 홈 포스트 썸네일)
-    // width·height 속성(_plugins/image-attrs.rb가 넣는 실제 크기)이 있으면 그 크기로 연다: lazy 이미지는 아직 안 받았을 수 있다
+    // 링크 제외 이미지
+    // 실제 크기로 열기
     const els = galleryEl.querySelectorAll("img:not(.emoji):not(.no-photo-swipe)");
     els.forEach((el) => {
       if (el.src.trim() == "") {
@@ -443,15 +443,14 @@ document.addEventListener('DOMContentLoaded', function(event) {
     var no = popup.querySelector(".lang-popup-no");
     var remember = popup.querySelector(".lang-popup-remember input");
 
-    // 영어 페이지의 한국어 링크([data-lang-ko])를 누르면 이번 방문 동안 한국어에 머문다
+    // 한국어 링크 → 한국어 유지
     if (!isKo) {
       document.addEventListener("click", function (e) {
         if (e.target.closest && e.target.closest("[data-lang-ko]")) set("sessionStorage", STAY_KO, "1");
       });
     }
 
-    // 메뉴 링크는 줄 안(inline) 상자라 위아래 안쪽 여백이 .trigger 높이 밖으로 나온다.
-    // 팝업 위끝을 링크 아래 테두리에 맞추고, 그 아래 간격은 CSS margin-top이 준다.
+    // 팝업 위치
     function place() {
       var link = popup.parentNode.querySelector(".trigger > .page-link:last-child");
       if (!link || popup.hidden) return;
@@ -471,7 +470,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
       setTimeout(function () { popup.hidden = true; }, 200);
     }
 
-    // 체크했으면 고른 언어를 남기고, 안 했으면 지운다 (다음 방문에 다시 묻는다)
+    // 선택 기억
     function save(lang) {
       if (remember.checked) set("localStorage", PREF, lang);
       else remove("localStorage", PREF);
@@ -481,17 +480,17 @@ document.addEventListener('DOMContentLoaded', function(event) {
       save("en");
       remove("sessionStorage", STAY_KO);
       set("sessionStorage", DISMISSED, "1");
-      if (!isKo) close(); // 한국어 페이지에서는 링크가 영어 페이지로 옮긴다
+      if (!isKo) close();
     });
     no.addEventListener("click", function () {
       save("ko");
       set("sessionStorage", DISMISSED, "1");
-      if (isKo) close(); // 영어 페이지에서는 링크가 한국어 페이지로 옮긴다
+      if (isKo) close();
     });
-    // 닫기: 기억은 그대로 두고 닫기만 한다
+    // 닫기
     popup.querySelector(".lang-popup-close").addEventListener("click", close);
 
-    // 푸터 "Language setting": 지금 기억을 체크박스에 보여 주고 띄운다. 헤더가 스크롤로 숨어 있으면 꺼낸다.
+    // 푸터 Language setting
     window.openLangPopup = function () {
       remember.checked = !!get("localStorage", PREF);
       var root = document.documentElement;
@@ -499,7 +498,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
       open();
     };
 
-    // 저절로 띄우기·자동 이동은 한국어 페이지에서만
+    // 자동 표시·이동 (한국어 페이지)
     if (!isKo || get("sessionStorage", STAY_KO)) return;
     var pref = get("localStorage", PREF);
     if (pref === "en") { location.replace(yes.href + location.search + location.hash); return; }
@@ -526,7 +525,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
           set("sessionStorage", COUNTRY, country);
           showFor(country);
         })
-        .catch(function () {}); // 조회 실패 시 띄우지 않는다
+        .catch(function () {});
     }
   })();
 </script>
@@ -543,7 +542,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
     function storeScrollData() {
       var y = getScrollPos().y;documentElement.setAttribute("data-header-transparent", "");var scrollStatus = "";
 
-      // 배너 화면 채우기 페이지는 문서가 BLEED만큼 내려간 위치가 맨 위다 (banner.html)
+      // 배너 페이지 맨 위 위치
       var topY = parseFloat(getComputedStyle(documentElement).getPropertyValue("--banner-bleed")) || 0;
 
       if (y <= topY + 1) {
@@ -568,7 +567,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
 
   function setHeaderOffset() {
     var headerHeight = document.querySelector('header.site-header').offsetHeight;
-    // 스크롤 중 감춘 상태(display: none)에서는 높이가 0이므로 건너뛴다
+    // 숨김 상태 건너뛰기
     if (headerHeight > 0) document.documentElement.style.setProperty('--header-height', headerHeight + 'px');
   }
   document.addEventListener('DOMContentLoaded', setHeaderOffset);
@@ -623,7 +622,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
 <div id="click-to-top" class="click-to-top">
   <i class="fa-solid fa-chevron-up"></i>
 </div>
-<script type="module" src="/assets/js/liquid-glass-buttons.js?v=1795733585"></script>
+<script type="module" src="/assets/js/liquid-glass-buttons.js?v=1795873524"></script>
 <script>
   (function () {
     const clickToTop = document.getElementById('click-to-top');
@@ -690,7 +689,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
         return;
       }
 
-      // 배너 화면 채우기 페이지의 맨 위는 BLEED 위치 (banner.html)
+      // 배너 페이지 맨 위 위치
       const pageTop = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--banner-bleed')) || 0;
       if (typeof smoothScrollTo === 'function') {
         smoothScrollTo(pageTop);
@@ -821,7 +820,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Homes/Berlin/Christmas_markets_2026/">
             2026년의 베를린 크리스마스 마켓<!-- <span class="post-badges">
@@ -931,7 +930,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Europe/Marbella-Tarifa-Cadiz/">
             Marbella-Tarifa-Cadiz, Spain<!-- <span class="post-badges">
@@ -1164,7 +1163,7 @@ Way Home
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Europe/Rotterdam/">
             Rotterdam, The Netherlands<!-- <span class="post-badges">
@@ -1309,7 +1308,7 @@ FENIX
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Europe/Mallorca/">
             Mallorca, Spain<!-- <span class="post-badges">
@@ -1508,7 +1507,7 @@ Way Home
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Europe/Hamburg/">
             Hamburg, Germany<!-- <span class="post-badges">
@@ -1677,7 +1676,7 @@ Der Alter Elbtunnel
 
   <div class="post-content">
 <div class="post-image-container">
-      <a class="post-image" href="/Travel/Europe/Salerno/"><img class="no-photo-swipe" src="/assets/att/2026-06-27-Salerno/banner.avif" alt="Salerno, Italy (Sailing Trip)" loading="lazy" decoding="async">
+      <a class="post-image" href="/Travel/Europe/Salerno/"><img class="no-photo-swipe" src="/assets/att/2026-06-27-Salerno/banner.avif" alt="Salerno, Italy" loading="lazy" decoding="async">
 
       </a>
 
@@ -1686,15 +1685,16 @@ Der Alter Elbtunnel
           <div class="post-category"><span class="post-categories"> Travel ⮐ Europe</span></div>
 
           <div class="post-tags">
-<a class="post-tag" href="/tags/#Salerno">#Salerno</a><a class="post-tag" href="/tags/#Italy">#Italy</a><a class="post-tag" href="/tags/#Italia">#Italia</a><a class="post-tag" href="/tags/#Positano">#Positano</a><a class="post-tag" href="/tags/#Amalfi">#Amalfi</a>
+<a class="post-tag" href="/tags/#Salerno">#Salerno</a><a class="post-tag" href="/tags/#Italy">#Italy</a><a class="post-tag" href="/tags/#Italia">#Italia</a><a class="post-tag" href="/tags/#Positano">#Positano</a><a class="post-tag" href="/tags/#Amalfi">#Amalfi</a><a class="post-tag" href="/tags/#Sailing">#Sailing</a>
 </div>
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="series-container"><span class="post-series"><span class="post-series-text">Sailing Trip</span></span></div>
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Europe/Salerno/">
-            Salerno, Italy (Sailing Trip)<!-- <span class="post-badges">
+            Salerno, Italy<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
@@ -1939,7 +1939,7 @@ Castellab... <span class="read_more"><i class="fa-solid fa-circle-plus"></i></sp
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Europe/Weert/">
             Weert, The Netherlands<!-- <span class="post-badges">
@@ -2046,7 +2046,7 @@ Binnenstad
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Europe/L%C3%BCbeck/">
             Lübeck, Germany<!-- <span class="post-badges">
@@ -2179,7 +2179,7 @@ Travemünde
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Asia/Hoi_An-Phu_Quoc-Hanoi/">
             Hoi An-Phu Quoc-Hanoi, Viet Nam<!-- <span class="post-badges">
@@ -2396,7 +2396,7 @@ Way Home
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Asia/Seoul/">
             Seoul, South Korea<!-- <span class="post-badges">
@@ -2584,7 +2584,7 @@ ICN-DAD
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Europe/Arosa/">
             Arosa, Switzerland<!-- <span class="post-badges">
@@ -2697,7 +2697,7 @@ Way Home
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Africa/Gran_Canaria/">
             Gran Canaria, Spain<!-- <span class="post-badges">
@@ -2941,7 +2941,7 @@ Mogán
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Europe/Valencia/">
             Valencia, Spain<!-- <span class="post-badges">
@@ -3194,7 +3194,7 @@ Way Home
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Europe/Zumikon-Zurich/">
             Zumikon-Zurich, Switzerland<!-- <span class="post-badges">
@@ -3339,7 +3339,7 @@ Way Home
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Europe/Warsaw/">
             Warsaw, Poland<!-- <span class="post-badges">
@@ -3508,7 +3508,7 @@ Restaurant
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Europe/Sitges/">
             Sitges, Spain<!-- <span class="post-badges">
@@ -3707,7 +3707,7 @@ Restaurant
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Europe/Szczecin/">
             Szczecin, Poland<!-- <span class="post-badges">
@@ -3810,7 +3810,7 @@ Restaurant
 
   <div class="post-content">
 <div class="post-image-container">
-      <a class="post-image" href="/Travel/Europe/Dubrovnik/"><img class="no-photo-swipe" src="/assets/att/2025-07-05-Dubrovnik/banner.avif" alt="Dubrovnik, Croatia (Sailing Trip)" loading="lazy" decoding="async">
+      <a class="post-image" href="/Travel/Europe/Dubrovnik/"><img class="no-photo-swipe" src="/assets/att/2025-07-05-Dubrovnik/banner.avif" alt="Dubrovnik, Croatia" loading="lazy" decoding="async">
 
       </a>
 
@@ -3819,15 +3819,16 @@ Restaurant
           <div class="post-category"><span class="post-categories"> Travel ⮐ Europe</span></div>
 
           <div class="post-tags">
-<a class="post-tag" href="/tags/#Dubrovnik">#Dubrovnik</a><a class="post-tag" href="/tags/#Hrvatska">#Hrvatska</a><a class="post-tag" href="/tags/#Croatia">#Croatia</a>
+<a class="post-tag" href="/tags/#Dubrovnik">#Dubrovnik</a><a class="post-tag" href="/tags/#Hrvatska">#Hrvatska</a><a class="post-tag" href="/tags/#Croatia">#Croatia</a><a class="post-tag" href="/tags/#Sailing">#Sailing</a>
 </div>
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="series-container"><span class="post-series"><span class="post-series-text">Sailing Trip</span></span></div>
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Europe/Dubrovnik/">
-            Dubrovnik, Croatia (Sailing Trip)<!-- <span class="post-badges">
+            Dubrovnik, Croatia<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
@@ -4066,7 +4067,7 @@ Restaurant
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Europe/J%C3%BCterbog/">
             Jüterbog, Germany<!-- <span class="post-badges">
@@ -4176,7 +4177,7 @@ Restaurant
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Europe/Wannsee/">
             Wannsee, Germany<!-- <span class="post-badges">
@@ -4280,7 +4281,7 @@ Restaurant
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Europe/Prague/">
             Prague, Czech Republic<!-- <span class="post-badges">
@@ -4474,12 +4475,13 @@ DOX
           <div class="post-category"><span class="post-categories"> Travel ⮐ Europe</span></div>
 
           <div class="post-tags">
-<a class="post-tag" href="/tags/#Sevilla">#Sevilla</a><a class="post-tag" href="/tags/#M%C3%A1laga">#Málaga</a><a class="post-tag" href="/tags/#Espa%C3%B1a">#España</a><a class="post-tag" href="/tags/#Seville">#Seville</a><a class="post-tag" href="/tags/#Malaga">#Malaga</a><a class="post-tag" href="/tags/#Spain">#Spain</a>
+<a class="post-tag" href="/tags/#Sevilla">#Sevilla</a><a class="post-tag" href="/tags/#M%C3%A1laga">#Málaga</a><a class="post-tag" href="/tags/#Espa%C3%B1a">#España</a><a class="post-tag" href="/tags/#Seville">#Seville</a><a class="post-tag" href="/tags/#Malaga">#Malaga</a><a class="post-tag" href="/tags/#Spain">#Spain</a><a class="post-tag" href="/tags/#Andaluc%C3%ADa">#Andalucía</a><a class="post-tag" href="/tags/#Andalucia">#Andalucia</a>
 </div>
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="series-container"><span class="post-series"><span class="post-series-text">Algarve + Andalucía</span></span></div>
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Europe/Seville-Malaga/">
             Seville-Malaga, Spain<!-- <span class="post-badges">
@@ -4681,12 +4683,13 @@ Way Home
           <div class="post-category"><span class="post-categories"> Travel ⮐ Europe</span></div>
 
           <div class="post-tags">
-<a class="post-tag" href="/tags/#Lagos">#Lagos</a><a class="post-tag" href="/tags/#Sagres">#Sagres</a><a class="post-tag" href="/tags/#Carvoeiro">#Carvoeiro</a><a class="post-tag" href="/tags/#Portugal">#Portugal</a>
+<a class="post-tag" href="/tags/#Lagos">#Lagos</a><a class="post-tag" href="/tags/#Sagres">#Sagres</a><a class="post-tag" href="/tags/#Carvoeiro">#Carvoeiro</a><a class="post-tag" href="/tags/#Portugal">#Portugal</a><a class="post-tag" href="/tags/#Algarve">#Algarve</a>
 </div>
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="series-container"><span class="post-series"><span class="post-series-text">Algarve + Andalucía</span></span></div>
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Europe/Lagos-Sagres-Carvoeiro/">
             Lagos-Sagres-Carvoeiro, Portugal<!-- <span class="post-badges">
@@ -4853,7 +4856,7 @@ Numa
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Africa/Cape_Town/">
             Cape Town, South Africa<!-- <span class="post-badges">
@@ -5026,7 +5029,7 @@ Salsify at the Roundhouse
 
   <div class="post-content">
 <div class="post-image-container">
-      <a class="post-image" href="/Travel/Europe/Sicily/"><img class="no-photo-swipe" src="/assets/att/2024-06-21-Sicily/banner.avif" alt="Sicily, Italy (Sailing Trip)" loading="lazy" decoding="async">
+      <a class="post-image" href="/Travel/Europe/Rome/"><img class="no-photo-swipe" src="/assets/att/2024-06-29-Rome/banner.avif" alt="Rome, Italy" loading="lazy" decoding="async">
 
       </a>
 
@@ -5035,15 +5038,283 @@ Salsify at the Roundhouse
           <div class="post-category"><span class="post-categories"> Travel ⮐ Europe</span></div>
 
           <div class="post-tags">
-<a class="post-tag" href="/tags/#Sicily">#Sicily</a><a class="post-tag" href="/tags/#Sicilia">#Sicilia</a><a class="post-tag" href="/tags/#Italy">#Italy</a><a class="post-tag" href="/tags/#Italia">#Italia</a>
+<a class="post-tag" href="/tags/#Rome">#Rome</a><a class="post-tag" href="/tags/#Roma">#Roma</a><a class="post-tag" href="/tags/#Italy">#Italy</a><a class="post-tag" href="/tags/#Italia">#Italia</a>
 </div>
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
+        <h2 class="post-title">
+          <a class="post-link" href="/Travel/Europe/Rome/">
+            Rome, Italy<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a>
+        </h2>
+<p class="post-subtitle">Roma, Italia</p>
+</div>
+
+      <div class="excerpt-container">
+        <a class="post-text" href="/Travel/Europe/Rome/">
+          <p>Roma
+
+
+
+
+
+Fontana di Trevi
+
+
+
+
+
+
+
+Scalinata di Trinità dei Monti (Spanish Steps)
+
+
+
+
+
+
+
+Trastevere
+
+
+
+
+
+
+
+
+
+Parione
+
+
+
+
+
+
+
+
+
+
+
+
+
+Colosseo
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Città del Vaticano
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Pantheon
+
+
+
+
+
+
+
+Galleria Borghese
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Way Home
+
+
+
+
+
+
+
+
+
+
+
+
+ <span class="read_more"><i class="fa-solid fa-circle-plus"></i></span></p>
+        </a>
+      </div>
+    </div>    
+  </div>
+  <div class="wavy-line"></div>
+</li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- | default: default_image -->
+  <!-- | default: '/assets/images/default-image.png' -%} -->
+
+<li class="post-item is-more">
+
+  <div class="post-content">
+<div class="post-image-container">
+      <a class="post-image" href="/Travel/Europe/Sicily/"><img class="no-photo-swipe" src="/assets/att/2024-06-21-Sicily/banner.avif" alt="Sicily, Italy" loading="lazy" decoding="async">
+
+      </a>
+
+      <div class="post-bubbles-container">
+
+          <div class="post-category"><span class="post-categories"> Travel ⮐ Europe</span></div>
+
+          <div class="post-tags">
+<a class="post-tag" href="/tags/#Sicily">#Sicily</a><a class="post-tag" href="/tags/#Sicilia">#Sicilia</a><a class="post-tag" href="/tags/#Italy">#Italy</a><a class="post-tag" href="/tags/#Italia">#Italia</a><a class="post-tag" href="/tags/#Sailing">#Sailing</a>
+</div>
+        </div>
+    </div>
+<div class="element-container">
+<div class="series-container"><span class="post-series"><span class="post-series-text">Sailing Trip</span></span></div>
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Travel/Europe/Sicily/">
-            Sicily, Italy (Sailing Trip)<!-- <span class="post-badges">
+            Sicily, Italy<!-- <span class="post-badges">
   <span class="post-badge badge-top">TOP</span>
   <span class="post-badge badge-new">NEW</span>
 </span> -->
@@ -5155,6 +5426,585 @@ PMO → FCO
   </div>
   <div class="wavy-line"></div>
 </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- | default: default_image -->
+  <!-- | default: '/assets/images/default-image.png' -%} -->
+
+<li class="post-item is-more">
+
+  <div class="post-content">
+<div class="post-image-container">
+      <a class="post-image" href="/Travel/North_America/Cayo-San_Pedro/"><img class="no-photo-swipe" src="/assets/att/2024-01-10-Cayo-San_Pedro/banner.avif" alt="Cayo-San Pedro, Belize" loading="lazy" decoding="async">
+
+      </a>
+
+      <div class="post-bubbles-container">
+
+          <div class="post-category"><span class="post-categories"> Travel ⮐ North America</span></div>
+
+          <div class="post-tags">
+<a class="post-tag" href="/tags/#Cayo">#Cayo</a><a class="post-tag" href="/tags/#SanPedro">#SanPedro</a><a class="post-tag" href="/tags/#Belize">#Belize</a>
+</div>
+        </div>
+    </div>
+<div class="element-container">
+<div class="series-container"><span class="post-series"><span class="post-series-text">USA + Guatemala + Belize</span></span></div>
+<div class="title-container">
+        <h2 class="post-title">
+          <a class="post-link" href="/Travel/North_America/Cayo-San_Pedro/">
+            Cayo-San Pedro, Belize<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a>
+        </h2>
+</div>
+
+      <div class="excerpt-container">
+        <a class="post-text" href="/Travel/North_America/Cayo-San_Pedro/">
+          <p>Cayo
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Belize City → San Pedro
+
+
+
+
+
+
+
+San Pedro
+
+
+
+
+
+
+
+
+
+Caye Caulker
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Great Blue Hole
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Secret Beach
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SPR → BZE → DFW → HND → GMP
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ <span class="read_more"><i class="fa-solid fa-circle-plus"></i></span></p>
+        </a>
+      </div>
+    </div>    
+  </div>
+  <div class="wavy-line"></div>
+</li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- | default: default_image -->
+  <!-- | default: '/assets/images/default-image.png' -%} -->
+
+<li class="post-item is-more">
+
+  <div class="post-content">
+<div class="post-image-container">
+      <a class="post-image" href="/Travel/North_America/Flores-Tikal/"><img class="no-photo-swipe" src="/assets/att/2024-01-03-Flores-Tikal/banner.avif" alt="Flores-Tikal, Guatemala" loading="lazy" decoding="async">
+
+      </a>
+
+      <div class="post-bubbles-container">
+
+          <div class="post-category"><span class="post-categories"> Travel ⮐ North America</span></div>
+
+          <div class="post-tags">
+<a class="post-tag" href="/tags/#Flores">#Flores</a><a class="post-tag" href="/tags/#Tikal">#Tikal</a><a class="post-tag" href="/tags/#Guatemala">#Guatemala</a>
+</div>
+        </div>
+    </div>
+<div class="element-container">
+<div class="series-container"><span class="post-series"><span class="post-series-text">USA + Guatemala + Belize</span></span></div>
+<div class="title-container">
+        <h2 class="post-title">
+          <a class="post-link" href="/Travel/North_America/Flores-Tikal/">
+            Flores-Tikal, Guatemala<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a>
+        </h2>
+</div>
+
+      <div class="excerpt-container">
+        <a class="post-text" href="/Travel/North_America/Flores-Tikal/">
+          <p>DFW → BZE → Flores
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Flores
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Tikal
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ <span class="read_more"><i class="fa-solid fa-circle-plus"></i></span></p>
+        </a>
+      </div>
+    </div>    
+  </div>
+  <div class="wavy-line"></div>
+</li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- | default: default_image -->
+  <!-- | default: '/assets/images/default-image.png' -%} -->
+
+<li class="post-item is-more">
+
+  <div class="post-content">
+<div class="post-image-container">
+      <a class="post-image" href="/Travel/North_America/Dallas-Forth_Worth/"><img class="no-photo-swipe" src="/assets/att/2024-01-01-Dallas-Fort_Worth/banner.avif" alt="Dallas-Fort Worth, USA" loading="lazy" decoding="async">
+
+      </a>
+
+      <div class="post-bubbles-container">
+
+          <div class="post-category"><span class="post-categories"> Travel ⮐ North America</span></div>
+
+          <div class="post-tags">
+<a class="post-tag" href="/tags/#Dallas">#Dallas</a><a class="post-tag" href="/tags/#FortWorth">#FortWorth</a><a class="post-tag" href="/tags/#USA">#USA</a>
+</div>
+        </div>
+    </div>
+<div class="element-container">
+<div class="series-container"><span class="post-series"><span class="post-series-text">USA + Guatemala + Belize</span></span></div>
+<div class="title-container">
+        <h2 class="post-title">
+          <a class="post-link" href="/Travel/North_America/Dallas-Forth_Worth/">
+            Dallas-Fort Worth, USA<!-- <span class="post-badges">
+  <span class="post-badge badge-top">TOP</span>
+  <span class="post-badge badge-new">NEW</span>
+</span> -->
+</a>
+        </h2>
+</div>
+
+      <div class="excerpt-container">
+        <a class="post-text" href="/Travel/North_America/Dallas-Forth_Worth/">
+          <p>GMP → HND → DFW
+
+
+
+
+
+
+
+
+
+Dallas-Fort Worth
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Fort Worth Stock Yards
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DFW → BZE
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ <span class="read_more"><i class="fa-solid fa-circle-plus"></i></span></p>
+        </a>
+      </div>
+    </div>    
+  </div>
+  <div class="wavy-line"></div>
+</li>
 </ul>
 <div class="load-more">
             <button type="button" class="load-more-bubble">Load more</button>
@@ -5241,7 +6091,7 @@ PMO → FCO
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Homes/Berlin/Christmas_markets_2026/">
             2026년의 베를린 크리스마스 마켓<!-- <span class="post-badges">
@@ -5335,7 +6185,7 @@ PMO → FCO
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Homes/Berlin/Carrot_cake/">
             당근 케이크<!-- <span class="post-badges">
@@ -5426,7 +6276,7 @@ PMO → FCO
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Homes/Berlin/Manghyang/">
             망향비빔국수<!-- <span class="post-badges">
@@ -5513,7 +6363,7 @@ PMO → FCO
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Homes/Berlin/Weihnachtsgans/">
             크리스마스거위<!-- <span class="post-badges">
@@ -5609,7 +6459,7 @@ PMO → FCO
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Homes/Berlin/Anmeldung_Berlin/">
             베를린에서 안멜둥 (거주지 등록) 하기<!-- <span class="post-badges">
@@ -5699,7 +6549,7 @@ PMO → FCO
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Homes/Berlin/Protein_supplement/">
             독일 슈퍼마켓/드럭스토어 PB 단백질 보충제<!-- <span class="post-badges">
@@ -5786,7 +6636,7 @@ PMO → FCO
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Homes/Berlin/Restaurant_Choi/">
             Restaurant Choi<!-- <span class="post-badges">
@@ -5894,7 +6744,7 @@ PMO → FCO
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Homes/Aachen/Casa_Malia/">
             Casa Malia<!-- <span class="post-badges">
@@ -5988,7 +6838,7 @@ Banner image ©️ Casa Malia
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Homes/Berlin/Markthalle_Neun/">
             Markthalle Neun<!-- <span class="post-badges">
@@ -6077,7 +6927,7 @@ Markhalle Neun에는 DM을 제외하면 대기업 프랜차이즈를 찾아볼 �
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Homes/Aachen/Aufenthaltserlaubnis/">
             독일 학생체류허가<!-- <span class="post-badges">
@@ -6167,7 +7017,7 @@ Visum vs. Aufenthatltserlaubnis
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Homes/Berlin/Ora/">
             Ora<!-- <span class="post-badges">
@@ -6271,7 +7121,7 @@ Visum vs. Aufenthatltserlaubnis
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Homes/Berlin/Christmas_markets_2025/">
             2025년의 베를린 크리스마스 마켓<!-- <span class="post-badges">
@@ -6398,7 +7248,7 @@ Gendarmenmarkt
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Homes/Berlin/Sperrkonto/">
             Sperrkonto<!-- <span class="post-badges">
@@ -6493,7 +7343,7 @@ Exp... <span class="read_more"><i class="fa-solid fa-circle-plus"></i></span></p
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Homes/Berlin/Student_Health_Insurace/">
             독일 학생 의료 보험<!-- <span class="post-badges">
@@ -6580,7 +7430,7 @@ Exp... <span class="read_more"><i class="fa-solid fa-circle-plus"></i></span></p
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Homes/Berlin/Cosmetic_Products/">
             한국에서 쓰던 화장품 대체품 찾기<!-- <span class="post-badges">
@@ -6597,7 +7447,7 @@ Exp... <span class="read_more"><i class="fa-solid fa-circle-plus"></i></span></p
 
 한국에서 일반적인 폼 클렌저하면 통상 떠올리는 뽀득뽀득한 느낌의 알칼리성 제품은 유럽에서 찾아보기 힘들다. 정말, 온갖 제조사를 다 뒤져도 없다. 종종 아마존에서 국내 브랜드 제품들을 찾아볼 수는 있지만, 한국 가격을 알고 본다면… 구매하기가 망설여진다.
 
-독일에 오기 전에는 랩 시리즈의 올인원 멀티-액션 페이스 ... <span class="read_more"><i class="fa-solid fa-circle-plus"></i></span></p>
+독일에 오기 전에는 랩 시리즈의 올인원 멀티-액션 페이스 워시... <span class="read_more"><i class="fa-solid fa-circle-plus"></i></span></p>
         </a>
       </div>
     </div>    
@@ -6669,7 +7519,7 @@ Exp... <span class="read_more"><i class="fa-solid fa-circle-plus"></i></span></p
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Home%5Cs/Berlin/Berlinale_2025/">
             Berlinale 2025<!-- <span class="post-badges">
@@ -6791,7 +7641,7 @@ with J... <span class="read_more"><i class="fa-solid fa-circle-plus"></i></span>
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Tech/Electronic%20Devices/B&amp;W%20Px8/">
             B&amp;W Px8<!-- <span class="post-badges">
@@ -6885,7 +7735,7 @@ vs. Sennheiser Momentum 4
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Book/Literature/One_Dimensional/">
             1차원이 되고 싶어<!-- <span class="post-badges">
@@ -6976,7 +7826,7 @@ Quotes
         </div>
     </div>
 <div class="element-container">
-      <div class="title-container">
+<div class="title-container">
         <h2 class="post-title">
           <a class="post-link" href="/Book/Literature/Human_Acts/">
             소년이 온다<!-- <span class="post-badges">
@@ -7008,7 +7858,7 @@ Quotes
 </div>
 
       </div>
-<script src="/assets/js/scroll-sync.js?v=1795733585"></script>
+<script src="/assets/js/scroll-sync.js?v=1795873524"></script>
 </div>
 <div class="panel-nav" aria-label="Panels">
   <button type="button" class="panel-nav-prev" aria-label="Previous panel"><i class="fa-solid fa-arrow-up"></i></button>
