@@ -9,8 +9,13 @@
 <div class="page-segments">
   <ul class="page-segments-list">
     {% for key in keys %}
-      <h2 id="{{ key }}" class="segment-name">{{ key }}</h2>
       {% assign items = site.posts | where: field, key %}
+      {%- if key == 'Travel' -%}
+      <h2 id="{{ key }}" class="segment-name">{{ key }}<button type="button" class="coverflow-toggle" aria-expanded="false" aria-controls="coverflow-{{ key }}">Cover Flow<svg class="coverflow-chevron" viewBox="0 0 12 8" aria-hidden="true"><polyline points="1,1 6,7 11,1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+      {%- include views/coverflow.html items=items id='coverflow-Travel' -%}
+      {%- else -%}
+      <h2 id="{{ key }}" class="segment-name">{{ key }}</h2>
+      {%- endif -%}
       {% assign subcategories = items | map: 'subcategories' | join: ',' | split: ',' | uniq %}
       
       {% for subcategory in subcategories %}
@@ -51,3 +56,80 @@
     {% endfor %}
   </ul>
 </div>
+
+<script>
+  // Cover Flow 토글
+  document.querySelectorAll('.coverflow-toggle').forEach(function (btn) {
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!panel) return;
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', open);
+      panel.hidden = !open;
+    });
+  });
+
+  // Cover Flow 휠 → 가로 스크롤
+  document.querySelectorAll('.coverflow-list').forEach(function (list) {
+    var acc = 0, target = null, idle = null, lastStep = 0;
+    list.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaX) >= Math.abs(e.deltaY) || e.ctrlKey) return;
+      var items = list.querySelectorAll('.coverflow-item');
+      var last = items.length - 1;
+      var step = last > 0 ? items[1].offsetLeft - items[0].offsetLeft : 1;
+      if (target === null) target = Math.round(list.scrollLeft / step);
+      var dir = e.deltaY > 0 ? 1 : -1;
+      e.preventDefault();
+      clearTimeout(idle);
+      idle = setTimeout(function () { acc = 0; target = null; }, 250);
+      acc += e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      var now = Date.now();
+      if (Math.abs(acc) < 40 || now - lastStep < 90) return;
+      acc = 0;
+      lastStep = now;
+      target = Math.max(0, Math.min(last, target + dir));
+      list.scrollTo({ left: target * step, behavior: 'smooth' });
+    }, { passive: false });
+  });
+
+  // Cover Flow 크기 변경 대응
+  document.querySelectorAll('.coverflow-list').forEach(function (list) {
+    var index = 0, timer = null;
+    function stepOf() {
+      var items = list.querySelectorAll('.coverflow-item');
+      return items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : 0;
+    }
+    list.addEventListener('scroll', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var step = stepOf();
+        if (step) index = Math.round(list.scrollLeft / step);
+      }, 100);
+    }, { passive: true });
+    var lastWidth = 0, settle = null;
+    new ResizeObserver(function () {
+      var width = list.clientWidth;
+      if (!width || width === lastWidth) return;
+      lastWidth = width;
+      var step = stepOf();
+      if (step) list.scrollLeft = index * step;
+      clearTimeout(settle);
+      settle = setTimeout(function () {
+        var img = list.querySelector('.coverflow-img');
+        list.classList.add('is-resizing');
+        if (img) void getComputedStyle(img).animationName;
+        requestAnimationFrame(function () {
+          list.classList.remove('is-resizing');
+          var step = stepOf();
+          var x = step ? index * step : list.scrollLeft;
+          list.style.scrollSnapType = 'none';
+          list.scrollLeft = x > 0 ? x - 1 : x + 1;
+          requestAnimationFrame(function () {
+            list.scrollLeft = x;
+            list.style.scrollSnapType = '';
+          });
+        });
+      }, 150);
+    }).observe(list);
+  });
+</script>

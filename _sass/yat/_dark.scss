@@ -172,6 +172,18 @@ html[data-theme="dark"]  {
     }
   }
 
+  .coverflow {
+    --cf-bg: #{$dark-background-color};
+
+    .coverflow-title {
+      color: $dark-text-color;
+    }
+
+    .coverflow-title-text {
+      border-bottom-color: $dark-text-color;
+    }
+  }
+
   .post-series {
     background-color: $dark-text-color;
     color: $dark-background-color;

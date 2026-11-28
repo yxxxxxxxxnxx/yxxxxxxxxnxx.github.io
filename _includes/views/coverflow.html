@@ -1,0 +1,19 @@
+{%- comment -%} Cover Flow {%- endcomment -%}
+{%- assign cf_items = include.items -%}
+{%- assign cf_id = include.id | default: 'coverflow' -%}
+
+<div class="coverflow" id="{{ cf_id }}" hidden>
+  <ul class="coverflow-list">
+    {%- for p in cf_items -%}
+      {%- assign cf_img = p.banner.image | default: p.banner -%}
+      {%- if cf_img and cf_img != '' -%}
+      <li class="coverflow-item">
+        <a class="coverflow-link" href="{{ p.url | relative_url }}" title="{{ p.title | escape }}">
+          <span class="coverflow-cover"><img class="coverflow-img no-photo-swipe" src="{{ cf_img | relative_url }}" alt="{{ p.title | escape }}" loading="lazy" decoding="async" draggable="false"></span>
+          <span class="coverflow-title"><span class="coverflow-title-text wavy-line">{{ p.title | escape }}</span></span>
+        </a>
+      </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+</div>
