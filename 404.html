@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>404 Not found · yxxxxxxxxnxx</title>
+  <link rel="preload" as="image" href="/assets/images/404.avif" type="image/avif">
+  <script src="https://kit.fontawesome.com/e6721a0674.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+  <style>
+    /* 블로그(_sass/yat.scss)와 같은 웹폰트 */
+    @font-face {
+      font-family: 'PyeojinGothic';
+      src: url('/assets/fonts/PyeojinGothic-SemiBold.woff2') format('woff2');
+      unicode-range: U+AC00-D7A3, U+1100-11FF, U+3130-318F;
+      font-weight: 600;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+    }
+    /* iOS Safari는 상태바(다이나믹 아일랜드) 뒤를 페이지 배경색으로 칠함 → 사진 윗부분 색에 맞춤 */
+    html {
+      background: #0e0d0c;
+    }
+    body {
+      position: relative;
+      min-height: 100svh;
+      overflow: hidden;
+      font-family: PyeojinGothic, "Wanted Sans Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: #fff;
+    }
+    /*
+      화면 전체를 사진으로 채움. 사진은 화면 높이에 맞추고(원본 비율 유지),
+      화면보다 넓으면 좌우로만 스크롤(스크롤바 숨김). 처음엔 오른쪽 끝(곰)에서 시작.
+      화면이 사진보다 가로로 길면 너비에 맞추고 위아래를 세로 중앙 기준으로 자름.
+    */
+    .bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100lvh;
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x;
+      scrollbar-width: none;
+    }
+    .bg::-webkit-scrollbar { display: none; }
+    /* 텍스트 가독성: 사진 위 어두운 컬러 블록 (드래그는 아래 사진으로 통과) */
+    .shade {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100lvh;
+      background: #1f1f1f;
+      opacity: .2;
+      pointer-events: none;
+    }
+    .bg img {
+      display: block;
+      height: 100%;
+      width: auto;
+      aspect-ratio: 2880 / 2160;
+      min-width: 100%;
+      object-fit: cover;
+      object-position: right center;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+      -webkit-touch-callout: none;
+    }
+    /* 텍스트 두 줄의 왼쪽 = 33.33vw, 세로 중앙 = 50vh */
+    .content {
+      position: absolute;
+      pointer-events: none; /* 텍스트 위에서 시작한 드래그도 사진으로 전달 */
+      left: 33.33vw;
+      top: 50vh;
+      transform: translateY(-50%);
+      text-align: left;
+    }
+    h1 {
+      margin: 0;
+      font-size: 48px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .contact {
+      margin: 16px 0 0;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+    /* 화살표는 텍스트 중앙 정렬에서 빼고, 텍스트 32px 아래에 둠 */
+    .home {
+      pointer-events: auto;
+      position: absolute;
+      left: 0;
+      top: calc(100% + 32px);
+      color: #fff;
+      font-size: 48px;
+      line-height: 1;
+      opacity: .85;
+      transition: opacity .2s;
+    }
+    .home:hover, .home:focus-visible { opacity: 1; }
+    /*
+      모바일 Safari(iOS 26~): 스크롤 0일 때는 상태바(다이나믹 아일랜드) 뒤에 페이지를 그리지 않고
+      배경색으로만 칠함. 스크롤된 상태에서는 상태바·주소창 뒤까지 페이지가 그려지므로,
+      문서를 위아래 120px씩 길게 만들고 120px 내려간 위치에서 시작 + 그 위치로 스냅시킴.
+    */
+    @media (hover: none) {
+      html { scroll-snap-type: y mandatory; overscroll-behavior: none; }
+      body {
+        overflow: visible;
+        height: calc(100lvh + 240px);
+      }
+      .bg, .shade { height: 100%; }
+      .content { top: calc(120px + 50vh); left: 25vw; } /* 휴대 기기: 텍스트 왼쪽 = 25vw */
+      .snap {
+        position: absolute;
+        top: 120px;
+        left: 0;
+        width: 1px;
+        height: 1px;
+        scroll-snap-align: start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg">
+    <img src="/assets/images/404.avif" alt="" decoding="async" draggable="false">
+  </div>
+  <div class="shade" aria-hidden="true"></div>
+
+  <main class="content">
+    <h1>404<br>Not found.</h1>
+    <p class="contact">My bears are tied.</p>
+    <a class="home" href="/" aria-label="Home"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+  </main>
+  <div class="snap" aria-hidden="true"></div>
+  <script>
+    // 사진은 오른쪽 끝(곰) 기준. 처음엔 오른쪽 끝에서 시작하고,
+    // 창 크기가 바뀌어도 오른쪽 끝에서의 거리를 유지해서 곰이 기준점으로 남게 함
+    var bg = document.querySelector('.bg');
+    var fromRight = 0;
+    var anchor = function () { bg.scrollLeft = bg.scrollWidth - bg.clientWidth - fromRight; };
+    bg.addEventListener('scroll', function () {
+      fromRight = Math.max(0, bg.scrollWidth - bg.clientWidth - bg.scrollLeft);
+    }, { passive: true });
+    anchor();
+    bg.querySelector('img').addEventListener('load', anchor);
+    addEventListener('pageshow', anchor);
+    addEventListener('resize', anchor);
+    if ('ResizeObserver' in window) new ResizeObserver(anchor).observe(bg);
+
+    /*
+      상하 스크롤 → 좌우 스크롤 전환 (마우스 휠, 트랙패드, 터치 모두)
+      아래로 스크롤 = 사진 왼쪽(곰이 묶인 곳)으로 이동. 가로 입력은 원래 방향 그대로.
+    */
+    var momentum = 0;
+    var stopMomentum = function () { if (momentum) cancelAnimationFrame(momentum); momentum = 0; };
+
+    // 마우스 휠·트랙패드
+    document.addEventListener('wheel', function (e) {
+      if (e.ctrlKey) return; // 핀치 줌(트랙패드)은 그대로 둠
+      e.preventDefault();
+      stopMomentum();
+      var unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? bg.clientWidth : 1;
+      var delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : -e.deltaY;
+      bg.scrollLeft += delta * unit;
+    }, { passive: false });
+
+    // 터치: 가로 드래그는 브라우저 기본 스크롤, 세로 드래그는 가로 이동으로 변환(+관성)
+    var sx = 0, sy = 0, startLeft = 0, axis = null, lastY = 0, lastT = 0, vel = 0;
+    document.addEventListener('touchstart', function (e) {
+      stopMomentum();
+      sx = e.touches[0].clientX; sy = lastY = e.touches[0].clientY;
+      lastT = performance.now(); vel = 0;
+      startLeft = bg.scrollLeft; axis = null;
+    }, { passive: true });
+    document.addEventListener('touchmove', function (e) {
+      if (e.touches.length > 1) { e.preventDefault(); return; }
+      var x = e.touches[0].clientX, y = e.touches[0].clientY;
+      if (!axis) axis = Math.abs(x - sx) > Math.abs(y - sy) ? 'x' : 'y';
+      if (axis !== 'y') return;
+      e.preventDefault();
+      bg.scrollLeft = startLeft + (y - sy); // 손가락을 위로 = 아래로 스크롤 = 왼쪽으로
+      var now = performance.now();
+      if (now > lastT) vel = (y - lastY) / (now - lastT);
+      lastY = y; lastT = now;
+    }, { passive: false });
+    document.addEventListener('touchend', function () {
+      if (axis !== 'y' || Math.abs(vel) < 0.05) return;
+      var v = vel * 16, prev = performance.now();
+      var step = function (now) {
+        var dt = (now - prev) / 16; prev = now;
+        bg.scrollLeft += v * dt;
+        v *= Math.pow(0.95, dt);
+        momentum = Math.abs(v) > 0.3 ? requestAnimationFrame(step) : 0;
+      };
+      momentum = requestAnimationFrame(step);
+    }, { passive: true });
+
+    // 휴대 기기: 상태바·주소창 뒤까지 채우기 위한 시작 위치(문서 세로 스크롤은 위 터치 처리로 고정)
+    if (matchMedia('(hover: none)').matches) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var toStart = function () { window.scrollTo(0, 120); };
+      toStart();
+      addEventListener('load', toStart);
+      addEventListener('pageshow', toStart);
+    }
+  </script>
+</body>
+</html>
