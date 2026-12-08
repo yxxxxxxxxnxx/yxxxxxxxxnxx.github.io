@@ -544,6 +544,34 @@ html[data-scroll-status=down] .framework .sidebar {
 .site-nav .page-link:not(:last-child):hover {
   text-decoration: none;
 }
+.site-nav .page-link[hidden] {
+  display: none !important;
+}
+.site-nav .page-link-portf {
+  position: relative;
+  isolation: isolate;
+}
+.site-nav .page-link-portf::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 55%), conic-gradient(#ec6a5e, #f39a4a, #f0c84a, #8fcc5c, #4fbf8a, #45b9d6, #5b8ff0, #8d6fe6, #c26bd9, #e5679f, #ec6a5e);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 55%), conic-gradient(in oklch, #ec6a5e, #f39a4a, #f0c84a, #8fcc5c, #4fbf8a, #45b9d6, #5b8ff0, #8d6fe6, #c26bd9, #e5679f, #ec6a5e);
+  filter: blur(6px);
+  clip-path: inset(12px);
+  transition: opacity 0.2s;
+}
+.site-nav .page-link-portf::before {
+  opacity: 0;
+}
+.site-nav .page-link-portf:hover, .site-nav .page-link-portf:focus-visible {
+  background-color: transparent;
+}
+.site-nav .page-link-portf:hover::before, .site-nav .page-link-portf:focus-visible::before {
+  opacity: 1;
+}
 @media screen and (max-width: 600px) {
   .site-nav {
     align-self: flex-end;
@@ -569,6 +597,26 @@ html[data-scroll-status=down] .framework .sidebar {
   opacity: 0;
   transform: translateY(-8px);
   transition: opacity 0.2s, transform 0.2s;
+}
+.lang-popup.portf-popup {
+  transition: opacity 0.2s, transform 0.2s, top 0.2s;
+  isolation: isolate;
+}
+.lang-popup.portf-popup::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 55%), conic-gradient(#ec6a5e, #f39a4a, #f0c84a, #8fcc5c, #4fbf8a, #45b9d6, #5b8ff0, #8d6fe6, #c26bd9, #e5679f, #ec6a5e);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 55%), conic-gradient(in oklch, #ec6a5e, #f39a4a, #f0c84a, #8fcc5c, #4fbf8a, #45b9d6, #5b8ff0, #8d6fe6, #c26bd9, #e5679f, #ec6a5e);
+  filter: blur(10px);
+  clip-path: inset(20px);
+  transition: opacity 0.2s;
+}
+.lang-popup.portf-popup .lang-popup-actions {
+  grid-template-columns: 1fr;
+  margin-bottom: 0;
 }
 .lang-popup.is-open {
   opacity: 1;

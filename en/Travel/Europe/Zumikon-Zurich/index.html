@@ -30,7 +30,7 @@
   <script src="https://kit.fontawesome.com/e6721a0674.js" crossorigin="anonymous"></script>
   <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"> -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/typeface-noto-sans@0.0.72/index.min.css">
-<link rel="stylesheet" href="/assets/css/main.css?v=1796667858">
+<link rel="stylesheet" href="/assets/css/main.css?v=1796728647">
   <script src="/assets/js/main.js"></script>
   <script src="/assets/js/avif.js"></script><link type="application/atom+xml" rel="alternate" href="https://yxxxxxxxxnxx.github.io/en/feed.xml" title="yxxxxxxxxnxx">
 <!-- Google tag (gtag.js)
@@ -404,7 +404,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
           </label>
 
           <div class="trigger">
-<a class="page-link" href="/en/">Home</a><a class="page-link" href="/en/categories/">Categories</a><a class="page-link" href="/en/archives/">Archives</a><a class="page-link" href="/en/tags/">Tags</a><a class="page-link" data-lang-ko href="/Travel/Europe/Zumikon-Zurich/">Ko</a><!--
+<a class="page-link" href="/en/">Home</a><a class="page-link" href="/en/categories/">Categories</a><a class="page-link" href="/en/archives/">Archives</a><a class="page-link" href="/en/tags/">Tags</a><a class="page-link page-link-portf" href="https://yxxxxxxxxnxx.github.io/en/portf/" hidden>Portfolio</a><script>try { if (sessionStorage.getItem("portf-status") === "on") document.currentScript.previousElementSibling.hidden = false; } catch (e) {}</script><a class="page-link" data-lang-ko href="/Travel/Europe/Zumikon-Zurich/">Ko</a><!--
 
 
 
@@ -528,6 +528,90 @@ document.addEventListener('DOMContentLoaded', function(event) {
         })
         .catch(function () {});
     }
+  })();
+</script>
+<div class="lang-popup portf-popup" role="dialog" aria-labelledby="portf-popup-title" lang="en" hidden>
+  <button type="button" class="lang-popup-close" aria-label="Close">
+    <svg viewbox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"></path></svg>
+  </button>
+  <p id="portf-popup-title" class="lang-popup-title">Want to check out my portfolio?</p>
+  <div class="lang-popup-actions">
+    <a class="lang-popup-button portf-popup-visit" href="https://yxxxxxxxxnxx.github.io/en/portf/">Visit the portfolio page →</a>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var popup = document.currentScript.previousElementSibling;
+    var nav = popup.parentNode;
+    var langPopup = nav.querySelector(".lang-popup:not(.portf-popup)");
+    var navLink = nav.querySelector(".page-link-portf");
+
+    var STATUS = "portf-status";
+    var CHECKED = "portf-status-time";
+    var DISMISSED = "portf-popup-closed";
+    var TTL = 5 * 60 * 1000;
+
+    function get(store, key) { try { return window[store].getItem(key); } catch (e) { return null; } }
+    function set(store, key, value) { try { window[store].setItem(key, value); } catch (e) {} }
+    function isDismissed() { return document.cookie.split("; ").indexOf(DISMISSED + "=1") !== -1; }
+    function dismiss() { document.cookie = DISMISSED + "=1; path=/; SameSite=Lax"; }
+
+    try { localStorage.removeItem("portf-popup-hide"); } catch (e) {}
+
+    // 팝업 위치
+    function place() {
+      if (popup.hidden) return;
+      if (langPopup && !langPopup.hidden) {
+        popup.style.top = (langPopup.offsetTop + langPopup.offsetHeight) + "px";
+        return;
+      }
+      var link = nav.querySelector(".trigger > .page-link:last-child");
+      if (link) popup.style.top = (link.getBoundingClientRect().bottom - nav.getBoundingClientRect().top) + "px";
+    }
+    window.addEventListener("resize", place);
+    if (langPopup) {
+      new MutationObserver(place).observe(langPopup, { attributes: true, attributeFilter: ["hidden"] });
+      if ("ResizeObserver" in window) new ResizeObserver(place).observe(langPopup);
+    }
+
+    function open() {
+      popup.hidden = false;
+      place();
+      requestAnimationFrame(function () { popup.classList.add("is-open"); });
+    }
+
+    function close() {
+      dismiss();
+      popup.classList.remove("is-open");
+      setTimeout(function () { popup.hidden = true; }, 200);
+    }
+
+    popup.querySelector(".lang-popup-close").addEventListener("click", close);
+    popup.querySelector(".portf-popup-visit").addEventListener("click", dismiss);
+
+    function apply(on) {
+      if (navLink) navLink.hidden = !on;
+      if (!on) { popup.hidden = true; popup.classList.remove("is-open"); return; }
+      if (popup.hidden && !isDismissed()) open();
+    }
+
+    var cached = get("sessionStorage", STATUS);
+    if (cached) apply(cached === "on");
+    if (cached && Date.now() - (+get("sessionStorage", CHECKED) || 0) < TTL) return;
+
+    // /portf/ 확인
+    var controller = window.AbortController ? new AbortController() : null;
+    if (controller) setTimeout(function () { controller.abort(); }, 5000);
+    fetch("https://yxxxxxxxxnxx.github.io/portf/", { cache: "no-store", signal: controller ? controller.signal : undefined })
+      .then(function (res) { return res.ok ? res.text() : ""; })
+      .then(function (html) {
+        var on = !!html && !/name=["']?portf-status["']?\s+content=["']?unavailable/i.test(html);
+        set("sessionStorage", STATUS, on ? "on" : "off");
+        set("sessionStorage", CHECKED, String(Date.now()));
+        apply(on);
+      })
+      .catch(function () {});
   })();
 </script>
 </nav>
@@ -908,7 +992,7 @@ document.addEventListener('DOMContentLoaded', function(event) {
 --><div id="click-to-top" class="click-to-top">
   <i class="fa-solid fa-chevron-up"></i>
 </div>
-<script type="module" src="/assets/js/liquid-glass-buttons.js?v=1796667858"></script>
+<script type="module" src="/assets/js/liquid-glass-buttons.js?v=1796728647"></script>
 <script>
   (function () {
     const clickToTop = document.getElementById('click-to-top');
