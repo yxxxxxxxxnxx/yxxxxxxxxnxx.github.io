@@ -49,6 +49,8 @@ description: >- # this means to ignore newlines until "baseurl:"
 
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://yxxxxxxxxnxx.github.io" # the base hostname & protocol for your site, e.g. https://example.com
+# 포트폴리오 주소
+portfolio_url: "https://yxxxxxxxxnxx.github.io/portf/"
 favicon: "" # the favicon for your site
 
 # Yat date format

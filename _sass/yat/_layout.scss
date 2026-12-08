@@ -254,6 +254,26 @@ html {
   }
 }
 
+// 컬러 휠 배경
+$color-wheel-colors: #ec6a5e, #f39a4a, #f0c84a, #8fcc5c, #4fbf8a, #45b9d6, #5b8ff0, #8d6fe6, #c26bd9, #e5679f, #ec6a5e;
+
+@mixin color-wheel-bg($blur: 10px) {
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -$blur * 2;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(#fff3 0%, #fff0 55%), conic-gradient($color-wheel-colors);
+    background-image: radial-gradient(#fff3 0%, #fff0 55%), conic-gradient(in oklch, $color-wheel-colors);
+    filter: blur($blur);
+    clip-path: inset($blur * 2);
+    transition: opacity 0.2s;
+  }
+}
+
 .site-nav {
   @include relative-font-size(1);
 
@@ -281,6 +301,30 @@ html {
       &:hover {
         text-decoration: none;
       }
+    }
+
+    &[hidden] {
+      display: none !important;
+    }
+  }
+
+  // Portfolio 메뉴
+  .page-link-portf {
+    position: relative;
+    @include color-wheel-bg(6px);
+
+    &::before {
+      opacity: 0;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background-color: transparent;
+    }
+
+    &:hover::before,
+    &:focus-visible::before {
+      opacity: 1;
     }
   }
 
@@ -313,6 +357,17 @@ html {
   opacity: 0;
   transform: translateY(-$spacing-unit);
   transition: opacity 0.2s, transform 0.2s;
+
+  // 포트폴리오 팝업
+  &.portf-popup {
+    transition: opacity 0.2s, transform 0.2s, top 0.2s;
+    @include color-wheel-bg(10px);
+
+    .lang-popup-actions {
+      grid-template-columns: 1fr;
+      margin-bottom: 0;
+    }
+  }
 
   &.is-open {
     opacity: 1;
